@@ -2247,7 +2247,8 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
     <h2 class="section-title">⚡ 日常练习 · 计算题速练</h2>
     <p class="section-sub">
       与课后作业区分：这里是<b>纯计算题</b>，用来保持手感、随时能做。<br>
-      不限时交作业，做完自己核对即可 —— A 组 11 题（进制）+ B 组 11 题（表达式）+ C 组 11 题（综合），每组约 12～15 分钟。
+      不限时交作业，做完自己核对即可 —— A 组 11 题（进制）+ B 组 11 题（表达式）+ C 组 11 题（综合），每组约 12～15 分钟。<br>
+      <b style="color:var(--purple-deep);">D 组 · 资格赛训练</b>是<b>12.13 资格轮专项</b>：按真实考卷结构出题（数字系统 ×2 + 递归 ×2 + 分支追踪 ×2 + 团队编程 1 道），考前主攻用这一组。
     </p>
 
 
@@ -2280,6 +2281,7 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
         <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
         <p style="font-size:13px; color:var(--muted);">
           💡 <b>用法提醒</b>：这张表是<b>速查</b>，不是<b>题库</b>。做完 A/B/C 三组日常练习后，如果某类题还做不对，就回到对应课的 PPT 把那张「规则页」重看一遍。<br>
+          🎯 <b>12.13 之前请主攻 D 组</b> —— 它是按资格轮真实考卷结构出的（数字系统 / 递归 / 分支追踪 / 团队编程），<b>只做 D 组就够</b>，A/B/C 组可以先放一放。<br>
           🛡 <b>做题顺序建议</b>：<b>先扫技巧表</b> → 选套路 → 动笔 → 对答案 → <b>错了就记下是哪个套路没掌握</b>。
         </p>
       </div>
@@ -2643,6 +2645,168 @@ B(2) → [6, 2, 2]
           · A 组（进制）能独立做完 11 题 → 进制转换和运算没问题<br>
           · B 组（表达式）能独立做完 11 题 → 栈模拟和表达式树没问题<br>
           · C 组（综合）能独立做完 11 题 → <b>两个知识点都稳了</b>，可以进入 L8 循环追踪
+        </p>
+      </div>
+    </details>
+
+    <details class="hw-flip" style="border-left:3px solid var(--purple-deep);">
+      <summary>🎯 日常练习 D · 资格赛训练（6 道笔试题 + 1 道团队编程 · 建议 30 分钟）</summary>
+      <div class="hw-body">
+        <p style="font-size:14px; line-height:1.7;">
+          <b>建议用时</b>：30 分钟以内（模拟考场：30 分钟做完 6 道笔试题）<br>
+          <b>说明</b>：本组按 <b>2026-12-13 资格轮的真实考卷结构</b>出题 —— 数字系统 ×2 + 递归 ×2 + 分支追踪 ×2 + 团队编程 1 道。<b>不给选项，直接写答案</b>；除法都能整除。
+        </p>
+
+        <p style="font-size:13.5px; color:var(--muted); margin:10px 0 4px;">
+          <b>本组考点分布（与官方考卷一一对应）</b>：<br>
+          ① <b>数字系统 ×2</b>（第 1、2 题）· ② <b>递归函数 ×2</b>（第 3、4 题）· ③ <b>分支追踪 ×2</b>（第 5、6 题）· ④ <b>团队编程 1 道</b>（独立一份，满分 6 分）<br>
+          做题前先扫一眼上面的 <b>🧰 计算技巧速查</b>：数字系统看第一张表，递归看第五张表，分支追踪看第四张表。
+        </p>
+
+        <ol class="hw-quiz">
+          <li>
+            <p class="hw-q"><b>1.</b> <b>【数字系统】</b>把 <code>1728₁₀</code> 转成八进制。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：<code>3300₈</code></b><br>除 8 取余（除到商为 0 为止）：<br><code style="display:block; white-space:pre;">1728 ÷ 8 = 216 余 0
+ 216 ÷ 8 =  27 余 0
+  27 ÷ 8 =   3 余 3
+   3 ÷ 8 =   0 余 3</code>余数<b>倒着读</b>：3 → 3 → 0 → 0，得 <code>3300₈</code><br>验算：3×512 + 3×64 = 1536 + 192 = 1728 ✓<br><span style="color:var(--muted);">易错：<code>1728 = 12³ = 2⁶×3³</code>，末尾两个 0 是因为 1728 能被 64 整除 —— 但<b>一定要按除法算</b>，别靠猜。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>2.</b> <b>【数字系统】</b>求 <code>3F9C₁₆</code> + <code>2A5B₁₆</code> 的十六进制结果。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：<code>69F7₁₆</code></b><br>逐位相加，<b>满 16 进 1</b>：<br><code style="display:block; white-space:pre;">    3 F 9 C
++   2 A 5 B
+──────────
+  6 9 F 7</code>从右往左：<br>· C + B = 12 + 11 = 23 → 写 <b>7</b>(23−16)，进 1<br>· 9 + 5 + 1 = 15 → 写 <b>F</b>，不进位<br>· F + A = 15 + 10 = 25 → 写 <b>9</b>(25−16)，进 1<br>· 3 + 2 + 1 = 6 → 写 <b>6</b><br>验算：<code>3F9C₁₆</code> = 3×4096 + 15×256 + 9×16 + 12 = 16284₁₀<br>　　<code>2A5B₁₆</code> = 2×4096 + 10×256 + 5×16 + 11 = 10843₁₀<br>　　16284 + 10843 = 27127₁₀ = <code>69F7₁₆</code> ✓<br><span style="color:var(--muted);">易错：中间那一位 <b>F + A = 25</b> 要写成 9 并进 1，不是写成 19。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>3.</b> <b>【递归】</b>已知<br><code style="display:block; white-space:pre;">f(x) = 1        if x ≤ 1
+f(x) = 2 × f(x−1)  if x &gt; 1</code>求 <code>f(6)</code>。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：32</b><br>先判断 x 落在哪个分支，再逐层展开：<br><code style="display:block; white-space:pre;">f(1) = 1        ← 基例，直接停
+f(2) = 2 × f(1) = 2 × 1  = 2
+f(3) = 2 × f(2) = 2 × 2  = 4
+f(4) = 2 × f(3) = 2 × 4  = 8
+f(5) = 2 × f(4) = 2 × 8  = 16
+f(6) = 2 × f(5) = 2 × 16 = 32</code><b>规律</b>：每往上一层翻一倍，所以 f(6) = 2⁵ = 32<br><span style="color:var(--muted);">易错：<b>基例是 x ≤ 1</b>（不是 x = 1），f(1) = 1 后<b>立刻停</b>，不要再往 f(0) 递归。展开一共<b>往下 5 层</b>才到底。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>4.</b> <b>【递归】</b>已知<br><code style="display:block; white-space:pre;">g(x) = x + 2    if x ≤ 3
+g(x) = g(x−1) + 1  if x &gt; 3</code>求 <code>g(10)</code>。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：12</b><br>同样先分支，再逐层回填：<br><code style="display:block; white-space:pre;">g(1) = 3    ← 基例（x ≤ 3）
+g(2) = 4    ← 基例
+g(3) = 5    ← 基例
+g(4) = g(3) + 1 = 6
+g(5) = g(4) + 1 = 7
+g(6) = g(5) + 1 = 8
+g(7) = g(6) + 1 = 9
+g(8) = g(7) + 1 = 10
+g(9) = g(8) + 1 = 11
+g(10) = g(9) + 1 = 12</code>另一种更快的方法：x 从 3 涨到 10 共 7 层，每层 <b>+1</b> → 5 + 7 = 12<br><span style="color:var(--muted);">易错：<b>基例区不止一个值</b>（x = 1、2、3 都直接算 x+2），所以 <b>g(3) = 5 而不是 g(2)+1</b>。这题最容易错在把 x ≤ 3 当成 x = 3。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>5.</b> <b>【分支追踪】</b>下面程序输出什么？<br><code style="display:block; white-space:pre;">x = 8
+y = 9
+z = -2
+x = y + z
+z = y - x
+y = y + 1
+output x, y, z</code></p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：<code>7, 10, 2</code></b><br>逐行追踪，<b>每写一行就更新一次</b>：<br><table style="font-size:12px; width:100%; border-collapse:collapse; line-height:1.6; margin:6px 0;"><tr style="background:rgba(37,99,235,.08);"><th style="padding:3px;">执行后</th><th style="padding:3px;">x</th><th style="padding:3px;">y</th><th style="padding:3px;">z</th></tr><tr><td style="padding:3px;">初始</td><td style="padding:3px;">8</td><td style="padding:3px;">9</td><td style="padding:3px;">−2</td></tr><tr><td style="padding:3px;">x = y + z</td><td style="padding:3px;">7</td><td style="padding:3px;">9</td><td style="padding:3px;">−2</td></tr><tr><td style="padding:3px;">z = y − x</td><td style="padding:3px;">7</td><td style="padding:3px;">9</td><td style="padding:3px;">2</td></tr><tr style="background:rgba(22,163,74,.08);"><td style="padding:3px;">y = y + 1</td><td style="padding:3px;">7</td><td style="padding:3px;">10</td><td style="padding:3px;">2</td></tr></table>输出 <code>x, y, z</code> = <b>7, 10, 2</b><br><span style="color:var(--muted);">易错：第 3 行 <code>z = y − x</code> 里的 x <b>已经是新值 7</b>（不是原来的 8），所以 z = 9 − 7 = <b>2</b>。算成 1 就错了。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>6.</b> <b>【分支追踪】</b>用下面程序依次跑这 10 个输入值：<br><code>42, 35, 67, 81, 75, 24, 60, 70, 20, 16</code><br>其中<b>有多少个会被输出</b>？<br><code style="display:block; white-space:pre;">input num
+if num % 4 == 0 then
+output num
+else
+if num % 3 == 0 then
+output num
+else
+if num &gt;= 50 &amp;&amp; num &lt; 70 then
+output num
+end if
+end if
+end if</code></p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：8</b><br>逐个判定（<b>顺序：%4 → %3 → 50~70，命中就停</b>）：<br><code style="display:block; white-space:pre;">42 → 42%4=2 ✘，42%3=0 ✔        → %3 命中
+35 → 35%4=3 ✘，35%3=2 ✘，50≤35&lt;70 ✘ → 都不命中  ✘
+67 → 67%4=3 ✘，67%3=1 ✘，50≤67&lt;80 ✔ → 50~70 命中
+81 → 81%4=1 ✘，81%3=0 ✔        → %3 命中
+75 → 75%4=3 ✘，75%3=0 ✔        → %3 命中
+24 → 24%4=0 ✔                 → %4 命中
+60 → 60%4=0 ✔                 → %4 命中
+70 → 70%4=2 ✘，70%3=1 ✘，50≤70&lt;80 ✘ → 都不命中  ✘
+20 → 20%4=0 ✔                 → %4 命中
+16 → 16%4=0 ✔                 → %4 命中</code><br><b>分组核对（更快）</b>：<br>· <code>%4 == 0</code> 命中 → 24, 60, 20, 16（<b>4 个</b>）<br>· <code>%3 == 0</code> 命中（且没被上面截走）→ 42, 81, 75（<b>3 个</b>）<br>· <code>50 ≤ num &lt; 70</code> 命中 → 67（<b>1 个</b>）<br>合计 4 + 3 + 1 = <b>8</b>，只有 <b>35</b> 和 <b>70</b> 没输出<br><span style="color:var(--muted);">⚠️ <b>本题最狠的坑是 70</b>：它明明在 60~80 之间看着像，但条件写的是 <code>num &lt; 70</code>（<b>不含 70</b>），而 <code>70 % 4 = 2</code>、<code>70 % 3 = 1</code> 也都不命中，所以<b>70 不输出</b>。看错成 <code>≤ 70</code> 就会算成 9。<br>第二个坑：这是 <b>else 链</b>不是三个独立 if，一个数<b>只会被输出一次</b>。</span></div>
+            </details>
+          </li>
+        </ol>
+
+        <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
+
+        <h4 style="color:var(--purple-deep);">🎮 第 7 题 · 团队编程（独立一份 · 满分 6 分）</h4>
+        <div style="padding:14px 16px; background:rgba(37,99,235,.05); border-left:4px solid var(--blue); border-radius:8px; margin:10px 0 14px;">
+          <p style="font-size:14.5px; line-height:1.75; margin:0 0 10px;">
+            <b>题目</b>：ACSL <b>Rings</b>（2024-2025 资格轮编程题原题）—— 两人玩投环游戏，环有 5 种颜色：<b>蓝色 A / 红色 R = 1 分，橘色 O / 绿色 G = 3 分，黑色 B = 6 分</b>。<br>
+            给定两位玩家各一行投球结果字符串（长度 ≤ 100，只含 A R O G B），求两人的总分，<b>大的在前、小的在后</b>输出。
+          </p>
+          <p style="font-size:14px; line-height:1.7; margin:0 0 10px;">
+            <b>样例</b>：输入 <code>BRAG</code> / <code>BOB</code> → 输出 <code>15 11</code><br>
+            <span style="color:var(--muted);">验算：B = 6 分，O = 3 分，A = 1 分，R = 1 分，G = 3 分<br>　　BOB = 6 + 3 + 6 = <b>15</b>　　BRAG = 6 + 1 + 1 + 3 = <b>11</b> → 大的在前输出 <code>15 11</code> ✓</span>
+          </p>
+          <p style="margin:0;">
+            <a href="https://oj.cubicbird.com/p/1402" target="_blank" rel="noopener"
+               style="display:inline-block; padding:9px 18px; background:var(--purple-deep); color:#fff; border-radius:8px; font-weight:700; font-size:14.5px; text-decoration:none;">🔗 跳转 OJ 1402 题目页 ↗</a>
+          </p>
+        </div>
+
+        <p style="font-size:14px; line-height:1.8;">
+          <b>做题要求</b>：<br>
+          · <b>先自己写</b> —— 写不出再点上面的 OJ 链接看题面，看完一定要<b>关掉重写一遍</b><br>
+          · 语言选 <b>Python</b>，考试时也是交 Python<br>
+          · 交之前用样例 <code>BRAG</code> / <code>BOB</code> 自测，<b>输出必须是 <code>15 11</code></b><br>
+          · 考场上是<b>当场 2 小时</b>做完当场提交，<b>没有改完再交的时间</b> —— <b>最后一次提交前一定要确认代码是对的</b>
+        </p>
+
+        <details class="hw-ans" style="margin-top:14px;"><summary>展开答案 · Show Answer</summary>
+          <div class="hw-ans-body">
+            <b>参考代码（Python）</b>：<br>
+            <code style="display:block; white-space:pre; font-size:12.5px; line-height:1.65; margin:6px 0;">score_map = {'A': 1, 'R': 1, 'O': 3, 'G': 3, 'B': 6}
+
+def score(s):
+    total = 0
+    for ch in s:
+        total += score_map[ch]
+    return total
+
+p1 = input().strip()
+p2 = input().strip()
+a = score(p1); b = score(p2)
+print(max(a, b), min(a, b))</code>
+            <b>逐行说明</b>：<br>
+            · <code>score_map</code> 是查分表 —— 题目里颜色和分值一一对应，<b>不要按字母顺序记</b>（A 和 R 都是 1 分，O 和 G 都是 3 分）<br>
+            · <code>score()</code> 把字符串里每个字符的分值累加<br>
+            · 最后 <code>print(max(a,b), min(a,b))</code> —— <b>大的在前</b>，这是题目明确要求的顺序，不能反<br>
+            <span style="color:var(--muted);">样例验算：BOB = B(6) + O(3) + B(6) = <b>15</b>；BRAG = B(6) + R(1) + A(1) + G(3) = <b>11</b> → 输出 <code>15 11</code> ✓</span>
+          </div>
+        </details>
+
+        <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
+        <p style="font-size:13px; color:var(--muted);">
+          🛡 <b>D 组自检标准（做完对照）</b>：<br>
+          · 数字系统 2 题 · 限时 <b>8 分钟</b>（考场上这两题不能超过 8 分钟）<br>
+          · 递归 2 题 · 限时 <b>12 分钟</b>（递归最容易卡住，卡住就跳，先做后面的）<br>
+          · 分支追踪 2 题 · 限时 <b>10 分钟</b>（要画追踪表，不要凭感觉）<br>
+          · 团队编程 · 考场上<b>最多 60 分钟</b>，写不完至少保证样例能过<br>
+          · <b>6 道笔试题全对 + 编程题能跑出样例</b> → 12.13 资格轮就稳了
         </p>
       </div>
     </details>
