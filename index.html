@@ -2248,7 +2248,8 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
     <p class="section-sub">
       与课后作业区分：这里是<b>纯计算题</b>，用来保持手感、随时能做。<br>
       不限时交作业，做完自己核对即可 —— A 组 11 题（进制）+ B 组 11 题（表达式）+ C 组 11 题（综合），每组约 12～15 分钟。<br>
-      <b style="color:var(--purple-deep);">D 组 · 资格赛训练</b>是<b>12.13 资格轮专项</b>：按真实考卷结构出题（数字系统 ×2 + 递归 ×2 + 分支追踪 ×2 + 团队编程 1 道），考前主攻用这一组。
+      <b style="color:var(--purple-deep);">D 组 · 资格赛训练</b>是<b>12.13 资格轮专项</b>：按真实考卷结构出题（数字系统 ×2 + 递归 ×2 + 分支追踪 ×2 + 团队编程 1 道），考前主攻用这一组。<br>
+      <b style="color:var(--blue);">E 组 · 第二轮训练</b>是<b>2027-02-13 进阶第 2 轮专项</b>：表达式 ×2 + 位运算 ×2 + 循环追踪 ×2 + 团队编程 1 道，12.13 考完立刻接上。
     </p>
 
 
@@ -2282,6 +2283,7 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
         <p style="font-size:13px; color:var(--muted);">
           💡 <b>用法提醒</b>：这张表是<b>速查</b>，不是<b>题库</b>。做完 A/B/C 三组日常练习后，如果某类题还做不对，就回到对应课的 PPT 把那张「规则页」重看一遍。<br>
           🎯 <b>12.13 之前请主攻 D 组</b> —— 它是按资格轮真实考卷结构出的（数字系统 / 递归 / 分支追踪 / 团队编程），<b>只做 D 组就够</b>，A/B/C 组可以先放一放。<br>
+          🎯 <b>12.13 考完接 E 组</b> —— 那是进阶第 2 轮专项（表达式 / 位运算 / 循环追踪 / 团队编程），考完一轮立刻开下一轮，不用等课本。<br>
           🛡 <b>做题顺序建议</b>：<b>先扫技巧表</b> → 选套路 → 动笔 → 对答案 → <b>错了就记下是哪个套路没掌握</b>。
         </p>
       </div>
@@ -2807,6 +2809,170 @@ print(max(a, b), min(a, b))</code>
           · 分支追踪 2 题 · 限时 <b>10 分钟</b>（要画追踪表，不要凭感觉）<br>
           · 团队编程 · 考场上<b>最多 60 分钟</b>，写不完至少保证样例能过<br>
           · <b>6 道笔试题全对 + 编程题能跑出样例</b> → 12.13 资格轮就稳了
+        </p>
+      </div>
+    </details>
+
+    <details class="hw-flip" style="border-left:3px solid var(--blue);">
+      <summary>🚀 日常练习 E · 第二轮训练（6 道笔试题 + 1 道团队编程 · 建议 30 分钟）</summary>
+      <div class="hw-body">
+        <p style="font-size:14px; line-height:1.7;">
+          <b>建议用时</b>：30 分钟以内（模拟考场：30 分钟做完 6 道笔试题）<br>
+          <b>说明</b>：本组按 <b>2027-02-13 进阶第 2 轮的真实考卷结构</b>出题 —— 表达式 ×2 + 位运算 ×2 + 循环追踪 ×2 + 团队编程 1 道。<b>不给选项，直接写答案</b>；位运算题<b>一律按 5 位写</b>（高位补 0）。
+        </p>
+
+        <p style="font-size:13.5px; color:var(--muted); margin:10px 0 4px;">
+          <b>本组考点分布（与官方考卷一一对应）</b>：<br>
+          ① <b>表达式 ×2</b>（第 1、2 题）· ② <b>位运算 ×2</b>（第 3、4 题）· ③ <b>循环追踪 ×2</b>（第 5、6 题）· ④ <b>团队编程 1 道</b>（独立一份，满分 6 分）<br>
+          做题前先扫一眼上面的 <b>🧰 计算技巧速查</b>：表达式看第二张表，位运算看第三张表，循环追踪看第四张表。
+        </p>
+
+        <ol class="hw-quiz">
+          <li>
+            <p class="hw-q"><b>1.</b> <b>【表达式】</b>把中缀表达式 <code>A + B * C − D / E</code> 转成<b>后缀</b>表达式（后缀不用括号，用空格分隔）。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：<code>A B C * + D E / −</code></b><br><b>栈模拟 4 步</b>：<br><code style="display:block; white-space:pre;">① 读 A          → 运算符栈：空      后缀：A
+② 读 +          → 栈：+
+③ 读 B          → 后缀：A B
+④ 读 *          → 栈：+ *        （* 优先级高，不弹 +）
+⑤ 读 C          → 后缀：A B C
+⑥ 读 −          → 弹 * 再弹 +   （− 优先级低，先算完 * 和 +）
+                   栈：空          后缀：A B C * +
+⑦ 读 D          → 后缀：A B C * + D
+⑧ 读 /          → 栈：/
+⑨ 读 E          → 后缀：A B C * + D E
+⑩ 读到结尾      → 弹 /           后缀：A B C * + D E / −</code><b>为什么</b>：<code>*</code> 和 <code>/</code> 比 <code>+</code> 和 <code>−</code> 优先，所以 <code>B*C</code> 和 <code>D/E</code> 要先算完 —— 它们变成后缀时<b>紧跟在各自的两个操作数后面</b>。<br><span style="color:var(--muted);">易错：<code>−</code> 出现时要把栈里的 <code>*</code> <b>和</b> <code>+</code> <b>都弹掉</b>（同级也要弹）。只弹 <code>*</code> 就会得到错的后缀。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>2.</b> <b>【表达式】</b>求后缀表达式 <code>3 4 + 2 * 10 −</code> 的值。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：4</b><br><b>从左往右扫，数字入栈、运算符出栈两个数算完再入栈</b>：<br><code style="display:block; white-space:pre;">读 3     → 栈：[3]
+读 4     → 栈：[3, 4]
+读 +     → 弹 4、3 → 3+4=7   → 栈：[7]
+读 2     → 栈：[7, 2]
+读 *     → 弹 2、7 → 7×2=14  → 栈：[14]
+读 10    → 栈：[14, 10]
+读 −     → 弹 10、14 → 14−10=4 → 栈：[4]</code>最后栈里剩下的 <b>4</b> 就是答案<br><b>还原成中缀验证</b>：<code>3 4 +</code> → <code>(3+4)=7</code>；<code>7 2 *</code> → <code>7×2=14</code>；<code>14 10 −</code> → <code>14−10=4</code> ✓<br><span style="color:var(--muted);">易错：<b>先弹的是右操作数</b> —— 弹出来的顺序是「后进先出」，所以<b>先弹的数是右边的</b>。写 <code>3−4</code> 或 <code>2×7</code> 就错了。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>3.</b> <b>【位运算】</b>已知两个 <b>5 位</b>位串：<code>a = 01101</code>，<code>b = 01011</code>。<br>求：<code>NOT a</code>、<code>a AND b</code>、<code>a OR b</code>、<code>a XOR b</code>。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案</b><br><code style="display:block; white-space:pre;">NOT a   = 10010
+a AND b = 01001
+a OR  b = 01111
+a XOR b = 00110</code><b>逐位对齐算</b>（两个位串<b>位数必须一样</b>，不够的高位补 0）：<br><table style="font-size:12px; width:100%; border-collapse:collapse; line-height:1.6; margin:6px 0;"><tr style="background:rgba(37,99,235,.08);"><th style="padding:3px;">位</th><th style="padding:3px;">a</th><th style="padding:3px;">b</th><th style="padding:3px;">AND</th><th style="padding:3px;">OR</th><th style="padding:3px;">XOR</th></tr><tr><td style="padding:3px;">4</td><td style="padding:3px;">0</td><td style="padding:3px;">0</td><td style="padding:3px;">0</td><td style="padding:3px;">0</td><td style="padding:3px;">0</td></tr><tr><td style="padding:3px;">3</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td><td style="padding:3px;">0</td></tr><tr><td style="padding:3px;">2</td><td style="padding:3px;">1</td><td style="padding:3px;">0</td><td style="padding:3px;">0</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td></tr><tr><td style="padding:3px;">1</td><td style="padding:3px;">0</td><td style="padding:3px;">1</td><td style="padding:3px;">0</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td></tr><tr><td style="padding:3px;">0</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td><td style="padding:3px;">1</td><td style="padding:3px;">0</td></tr></table><b>NOT</b>：每位<b>单独取反</b>（0↔1），长度不变 → <code>01101</code> → <code>10010</code><br><b>AND</b>：<b>都是 1 才 1</b>　　<b>OR</b>：<b>有一个 1 就 1</b>　　<b>XOR</b>：<b>不同才 1</b>（相同是 0）<br><span style="color:var(--muted);">易错：<b>AND / OR / XOR 要背成「竖着对齐横着读」</b> —— 一列一列看，别横着串行读。最容易错的是 XOR：<code>1 和 1 → 0</code>（相同是 0），跟 AND 正好相反。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>4.</b> <b>【位运算】</b>已知 <code>10110</code>，求 <code>LSHIFT-1</code>、<code>RSHIFT-1</code>、<code>LCIRC-1</code>、<code>RCIRC-1</code> 的结果（<b>都是 5 位</b>）。</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案</b><br><code style="display:block; white-space:pre;">LSHIFT-1 = 01100
+RSHIFT-1 = 01011
+LCIRC-1 = 01101
+RCIRC-1 = 01011</code><b>四个操作的核心差别：丢什么、补什么</b><br><table style="font-size:12px; width:100%; border-collapse:collapse; line-height:1.6; margin:6px 0;"><tr style="background:rgba(37,99,235,.08);"><th style="padding:3px;">操作</th><th style="padding:3px;">丢哪边</th><th style="padding:3px;">补什么</th><th style="padding:3px;">结果</th></tr><tr><td style="padding:3px;">LSHIFT-1</td><td style="padding:3px;">最高位</td><td style="padding:3px;">低位补 0</td><td style="padding:3px;"><code>01100</code></td></tr><tr><td style="padding:3px;">RSHIFT-1</td><td style="padding:3px;">最低位</td><td style="padding:3px;">高位补 0</td><td style="padding:3px;"><code>01011</code></td></tr><tr><td style="padding:3px;">LCIRC-1</td><td style="padding:3px;">不丢</td><td style="padding:3px;">最高位绕到最右边</td><td style="padding:3px;"><code>01101</code></td></tr><tr><td style="padding:3px;">RCIRC-1</td><td style="padding:3px;">不丢</td><td style="padding:3px;">最低位绕到最左边</td><td style="padding:3px;"><code>01011</code></td></tr></table><b>⚠️ 这四个里最容易混的是后两个</b>：<br>· <code>LCIRC</code>（Left）：<b>最高位</b> 1 绕到<b>最右边</b> → <code>10110</code> → <code>01101</code><br>· <code>RCIRC</code>（Right）：<b>最低位</b> 0 绕到<b>最左边</b> → <code>10110</code> → <code>01011</code><br><b>记忆法：L = Left = 高的跑到低的</b>；<b>循环移位一位都不丢</b>，只是转个圈。<br><span style="color:var(--muted);">易错：移位<b>补 0</b>、循环移位<b>绕回来</b> —— <code>RSHIFT-1</code> 和 <code>RCIRC-1</code> 恰好都是 <code>01011</code>，这是巧合（因为最低位是 0），别误以为它们是同一个操作。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>5.</b> <b>【循环追踪】</b>下面程序输出什么？<br><code style="display:block; white-space:pre;">m = 50
+n = 40
+while n != 0
+  r = m % n
+  m = n
+  n = r
+end while
+output m</code></p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：10</b><br>画追踪表，<b>每写一行就更新一次</b>：<br><table style="font-size:12px; width:100%; border-collapse:collapse; line-height:1.6; margin:6px 0;"><tr style="background:rgba(37,99,235,.08);"><th style="padding:3px;">步骤</th><th style="padding:3px;">m</th><th style="padding:3px;">n</th><th style="padding:3px;">r</th><th style="padding:3px;">n != 0 ?</th></tr><tr><td style="padding:3px;">初始</td><td style="padding:3px;">50</td><td style="padding:3px;">40</td><td style="padding:3px;">—</td><td style="padding:3px;">真</td></tr><tr><td style="padding:3px;">r = m % n</td><td style="padding:3px;">50</td><td style="padding:3px;">40</td><td style="padding:3px;">10</td><td style="padding:3px;">真</td></tr><tr><td style="padding:3px;">m = n</td><td style="padding:3px;">40</td><td style="padding:3px;">40</td><td style="padding:3px;">10</td><td style="padding:3px;">真</td></tr><tr style="background:rgba(37,99,235,.04);"><td style="padding:3px;">n = r</td><td style="padding:3px;">40</td><td style="padding:3px;">10</td><td style="padding:3px;">10</td><td style="padding:3px;">真</td></tr><tr><td style="padding:3px;">r = m % n</td><td style="padding:3px;">40</td><td style="padding:3px;">10</td><td style="padding:3px;">0</td><td style="padding:3px;">真</td></tr><tr><td style="padding:3px;">m = n</td><td style="padding:3px;">10</td><td style="padding:3px;">10</td><td style="padding:3px;">0</td><td style="padding:3px;">真</td></tr><tr style="background:rgba(22,163,74,.08);"><td style="padding:3px;">n = r</td><td style="padding:3px;">10</td><td style="padding:3px;">0</td><td style="padding:3px;">0</td><td style="padding:3px;">假 → 退出</td></tr></table>输出 <code>m</code> = <b>10</b><br><span style="color:var(--muted);">易错：① <code>m = n</code> 之后 <b>m 就变了</b>，下一行 <code>n = r</code> 用的是<b>上一轮就算好的 r</b>（不是重新算）；② <b>退出条件是 <code>n != 0</code> 变假才停</b> —— <code>n</code> 变成 0 那一刻循环体已经执行完了，所以最后 <code>m = 10</code>、<code>n = 0</code>，输出的是 <b>10 不是 0</b>。</span></div>
+            </details>
+          </li>
+          <li>
+            <p class="hw-q"><b>6.</b> <b>【循环追踪】</b>下面程序输出什么？<br><code style="display:block; white-space:pre;">c = 0
+for i = 1 to 20
+  if i % 3 == 0 then c = c + 1
+next i
+for j = 2 to 20 step 2
+  if j % 5 == 0 then c = c + 1
+next j
+output c</code></p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
+              <div class="hw-ans-body"><b>答案：8</b><br><b>两个循环分别数了什么</b>：<br><code style="display:block; white-space:pre;">循环 1：i = 1,2,...,20   （步长 1，共 20 次）
+  命中 i % 3 == 0 的：3, 6, 9, 12, 15, 18  → 6 个
+  c = 0 + 6 = 6
+
+循环 2：j = 2,4,6,...,20   （步长 2，共 10 次）
+  命中 j % 5 == 0 的：10, 20  → 2 个
+  c = 6 + 2 = 8</code>输出 <b>8</b><br><b>逐个验证第二个循环</b>：<code>2,4,6,8,10,12,14,16,18,20</code> —— 只有 <code>10</code> 和 <code>20</code> 是 5 的倍数（<code>5</code> 是奇数步长跳过了，<code>15</code> 也不在偶数列里）<br><span style="color:var(--muted);">易错：① <code>for j = 2 to 20 step 2</code> 走的是<b>偶数</b> 2,4,...,20，<b>不含 5</b>；② 两个循环是<b>接力</b>不是<b>取交集</b> —— <code>c</code> 一路累加，<b>不用管有没有重复</b>（这里是 6 + 2）；③ <code>step 2</code> 从 2 开始，共 <b>10 次</b>，别数成 9 次。</span></div>
+            </details>
+          </li>
+        </ol>
+
+        <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
+
+        <h4 style="color:var(--purple-deep);">🎮 第 7 题 · 团队编程（独立一份 · 满分 6 分）</h4>
+        <div style="padding:14px 16px; background:rgba(37,99,235,.05); border-left:4px solid var(--blue); border-radius:8px; margin:10px 0 14px;">
+          <p style="font-size:14.5px; line-height:1.75; margin:0 0 10px;">
+            <b>题目</b>：ACSL <b>Tiles</b>（2023-2024 资格轮编程题原题）—— 4 行数字，每行一个；接着一串图块（每个两位数，两端各是 1~9）。<br>
+            <b>规则</b>：按顺序处理每个图块 —— <b>从第 1 行开始找</b>，哪一行的<b>末位数字</b>和图块的某一端相同，就把这张图块接在那一行<b>后面</b>（图块可以翻转）；<b>4 行都放不下就丢进弃牌堆</b>。最后输出<b>弃牌堆里所有图块两端数字之和</b>。
+          </p>
+          <p style="font-size:14px; line-height:1.7; margin:0 0 10px;">
+            <b>样例</b>：输入 <code>5923</code> + <code>56 85 27 73 14 34 62</code> → 输出 <code>18</code><br>
+            <span style="color:var(--muted);">过程：56 接到第 1 行（5→6）· 85 <b>弃牌</b> · 27 接第 3 行（2→7）· 73 接第 3 行（7→3）· 14 <b>弃牌</b> · 34 接第 3 行（3→4）· 62 接到第 1 行（6→2）<br>
+            弃牌是 85 和 14 → 8+5+1+4 = <b>18</b> ✓</span>
+          </p>
+          <p style="margin:0;">
+            <a href="https://oj.cubicbird.com/p/1403" target="_blank" rel="noopener"
+               style="display:inline-block; padding:9px 18px; background:var(--purple-deep); color:#fff; border-radius:8px; font-weight:700; font-size:14.5px; text-decoration:none;">🔗 跳转 OJ 1403 题目页 ↗</a>
+          </p>
+        </div>
+
+        <p style="font-size:14px; line-height:1.8;">
+          <b>做题要求</b>：<br>
+          · <b>先自己写</b> —— 写不出再点上面的 OJ 链接看题面，看完一定要<b>关掉重写一遍</b><br>
+          · 语言选 <b>Python</b>，考试时也是交 Python<br>
+          · 交之前用样例自测，<b>输出必须是 <code>18</code></b><br>
+          · ⚠️ <b>OJ 页面自己标注了「原题为英文，中文翻译有歧义」</b> —— 真正的规则是「<b>从第 1 行开始往下找</b>」，<b>不是「只放最上面那行」</b>。中文译文容易读成「放在最顶层一行的右端」，照字面写会只查第 1 行，样例就过不了
+        </p>
+
+        <details class="hw-ans" style="margin-top:14px;"><summary>展开答案 · Show Answer</summary>
+          <div class="hw-ans-body">
+            <b>参考代码（Python）</b>：<br>
+            <code style="display:block; white-space:pre; font-size:12.5px; line-height:1.65; margin:6px 0;">import sys
+
+data = sys.stdin.read().split()
+rows = [int(c) for c in data[0]]
+tiles = data[1:]
+
+total = 0
+for t in tiles:
+    a, b = int(t[0]), int(t[1])
+    placed = False
+    for i in range(4):            # 从第 1 行开始往下找
+        if rows[i] == a:
+            rows[i] = b; placed = True; break
+        elif rows[i] == b:
+            rows[i] = a; placed = True; break
+    if not placed:                # 4 行都放不下 → 弃牌
+        total += a + b
+
+print(total)</code>
+            <b>逐行说明</b>：<br>
+            · <code>rows[i] == a</code> 和 <code>rows[i] == b</code> 两个都要判 —— <b>图块可以翻转</b>，34 和 43 是同一张<br>
+            · 找到就 <code>break</code> —— <b>一张图块只能放一行</b>，放完立刻停，不继续往下找<br>
+            · 放不下才 <code>total += a + b</code>（<b>两个数字都加</b>，不是只加一个）<br>
+            <span style="color:var(--muted);">样例验算：弃牌 85（8+5=13）和 14（1+4=5）→ 13 + 5 = <b>18</b> ✓</span>
+          </div>
+        </details>
+
+        <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
+        <p style="font-size:13px; color:var(--muted);">
+          🛡 <b>E 组自检标准（做完对照）</b>：<br>
+          · 表达式 2 题 · 限时 <b>8 分钟</b>（转换题要<b>写出中间过程</b>，别只在脑子里转）<br>
+          · 位运算 2 题 · 限时 <b>8 分钟</b>（<b>一定写 5 位</b>，竖着对齐算）<br>
+          · 循环追踪 2 题 · 限时 <b>10 分钟</b>（画追踪表，<b>先算循环次数</b>）<br>
+          · 团队编程 · 考场上<b>最多 60 分钟</b>，写不完至少保证样例能过<br>
+          · <b>6 道笔试题全对 + 编程题能跑出样例</b> → 2027-02-13 进阶第 2 轮就稳了
         </p>
       </div>
     </details>
