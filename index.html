@@ -186,6 +186,11 @@ a { color: inherit; text-decoration: none; }
 .meta-chip.red { background: rgba(220, 38, 38, .1); color: #b91c1c; }
 .meta-chip.blue { background: rgba(59, 130, 246, .1); color: #1d4ed8; }
 
+/* 真题复习卡片 · 与知识点卡片做颜色区分 */
+.lesson-card.tcard { border-color: rgba(15, 159, 154, .35); }
+.lesson-card.tcard:hover { box-shadow: 0 24px 60px rgba(15, 159, 154, .18); }
+.lesson-card.tcard .lesson-num { background: rgba(15, 159, 154, .12); color: #0f9f9a; }
+
 /* ===== 作业 / 闪卡 卡片 ===== */
 .hw-block {
   padding: 18px 22px;
@@ -624,7 +629,7 @@ code.inline {
   <!-- ===== Tab 1: 课程目录 ===== -->
   <div class="tab-content active" id="tab-lessons">
     <h2 class="section-title">📘 课程目录</h2>
-    <p class="section-sub">点击进入单节课 · L1-L2 已开放，其余 L3-L18 待备课中</p>
+    <p class="section-sub">知识点讲解 · 点击进入单节课 · 真题复习见下方「真题复习汇总」</p>
 
     <div class="lesson-grid">
 
@@ -664,42 +669,6 @@ code.inline {
         </div>
       </a>
 
-      <!-- L4 · 资格赛复习 + 真题训练 -->
-      <a class="lesson-card" href="L4.html">
-        <div class="lesson-num">L4</div>
-        <h3>资格赛复习 + 真题训练</h3>
-        <p>3 大主题复习 · 2021-2024 Junior 真题 6 道 · 分段递归 + 追踪表规范</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">10.12 - 10.18</span>
-          <span class="meta-chip amber">第一轮冲刺</span>
-          <span class="meta-chip green">已开放 · 22 页</span>
-        </div>
-      </a>
-
-      <!-- L5.1 · 真题模拟测试（一） -->
-      <a class="lesson-card" href="L5.1.html">
-        <div class="lesson-num">L5.1</div>
-        <h3>真题模拟测试（一）</h3>
-        <p>笔试 30 min 5 道题 + 团队编程 1 道 · ACSL Rings（OJ 1402）</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">10.19 - 10.25</span>
-          <span class="meta-chip red">考前冲刺</span>
-          <span class="meta-chip green">已开放 · 15 页</span>
-        </div>
-      </a>
-
-      <!-- L5.2 · 资格轮真题 -->
-      <a class="lesson-card" href="L5.2.html">
-        <div class="lesson-num">L5.2</div>
-        <h3>资格轮真题（2024-2025）</h3>
-        <p>最新一届 Contest 1 原题 · 笔试 6 道 + 团队编程 Tiles（OJ 1403）</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">10.26 - 11.1</span>
-          <span class="meta-chip red">考前冲刺</span>
-          <span class="meta-chip green">已开放 · 17 页</span>
-        </div>
-      </a>
-
       <!-- L6 · 前缀/中缀/后缀表达式 -->
       <a class="lesson-card" href="L6.html">
         <div class="lesson-num">L6</div>
@@ -734,55 +703,49 @@ code.inline {
         </div>
       </a>
 
-      <!-- L9-10 · 备课中 -->
-      <div class="lesson-card disabled">
-        <div class="lesson-num">L9-10</div>
-        <h3>第二轮真题专项 + 模拟考</h3>
-        <p>整节课真题实战 · 第二轮模拟考</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">11.22 - 11.28</span>
-          <span class="meta-chip green">第二轮</span>
-          <span class="meta-chip gray">备课中</span>
-        </div>
-      </div>
-
-      <!-- L10-13 · 备课中 -->
-      <div class="lesson-card disabled">
-        <div class="lesson-num">L10-13</div>
-        <h3>真题冲刺 + 第一轮正式</h3>
-        <p>高频错题 · 易错点专题 · 12.13（周日 14:00-16:40 共 160 min）正式考试</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">11.9 - 12.13</span>
-          <span class="meta-chip amber">第一轮考试</span>
-          <span class="meta-chip gray">备课中</span>
-        </div>
-      </div>
-
-      <!-- L14-16 · 备课中 -->
-      <div class="lesson-card disabled">
-        <div class="lesson-num">L14-16</div>
-        <h3>布尔代数 + 数据结构 + 真题</h3>
-        <p>真值表 · 德摩根定律 · 栈/队列/BST · 第三轮真题</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">12.14 - 1.3</span>
-          <span class="meta-chip green">第三轮</span>
-          <span class="meta-chip gray">备课中</span>
-        </div>
-      </div>
-
-      <!-- L17-18 · 备课中 -->
-      <div class="lesson-card disabled">
-        <div class="lesson-num">L17-18</div>
-        <h3>图论 + 数字电路</h3>
-        <p>顶点边 · BFS/DFS · 逻辑门 · 组合电路</p>
-        <div class="lesson-meta">
-          <span class="meta-chip purple">1.4 - 1.17</span>
-          <span class="meta-chip blue">第四轮</span>
-          <span class="meta-chip gray">备课中</span>
-        </div>
-      </div>
-
     </div>
+
+    <!-- ===== 真题复习汇总 ===== -->
+    <details class="hw-flip" style="margin-top:20px;">
+      <summary>📑 真题复习汇总（按轮次 · 每套一张卡片）</summary>
+      <div class="hw-body">
+        <p style="color:var(--muted); font-size:14px; margin:0 0 14px;">
+          每套真题复习独立成页 · 点击卡片进入 · 编号 <b style="color:var(--teal);">T</b> 开头表示真题复习（与课程 <b style="color:var(--purple-deep);">L</b> 编号区分）
+        </p>
+
+        <div class="lesson-grid">
+          <a class="lesson-card tcard" href="T1.html">
+            <div class="lesson-num">T1</div>
+            <h3>资格赛复习 + 真题训练</h3>
+            <p>3 大主题复习 · 2021-2024 Junior 真题 6 道 · 分段递归 + 追踪表规范</p>
+            <div class="lesson-meta">
+              <span class="meta-chip amber">资格轮</span>
+              <span class="meta-chip green">已开放 · 22 页</span>
+            </div>
+          </a>
+
+          <a class="lesson-card tcard" href="T2.html">
+            <div class="lesson-num">T2</div>
+            <h3>真题模拟测试（一）</h3>
+            <p>笔试 30 min 5 道题 + 团队编程 1 道 · ACSL Rings（OJ 1402）</p>
+            <div class="lesson-meta">
+              <span class="meta-chip amber">资格轮</span>
+              <span class="meta-chip green">已开放 · 15 页</span>
+            </div>
+          </a>
+
+          <a class="lesson-card tcard" href="T3.html">
+            <div class="lesson-num">T3</div>
+            <h3>资格轮真题（2024-2025）</h3>
+            <p>最新一届 Contest 1 原题 · 笔试 6 道 + 团队编程 Tiles（OJ 1403）</p>
+            <div class="lesson-meta">
+              <span class="meta-chip amber">资格轮</span>
+              <span class="meta-chip green">已开放 · 17 页</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </details>
 
     <!-- ===== 中国区赛制速查 ===== -->
     <details class="hw-flip" style="margin-top:20px;">
@@ -4141,7 +4104,7 @@ print(total)</code>
     </div><!-- /flashcard-grid -->
 
     <p style="text-align:center; color:var(--muted); font-size:14px; margin-top:24px;">
-      💡 L4-L5、L9-L18 的记忆卡片将在对应课程完成后开放
+      💡 T1-T3 真题复习的记忆卡片将在对应课程完成后开放
     </p>
   </div>
 
