@@ -782,7 +782,7 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
     <div class="card" style="border-left:4px solid var(--red);">
       <h3 style="color:var(--red);">⚠️ 三个高频错</h3>
       <ul style="font-size:14px; line-height:1.75; padding-left:20px; margin-top:4px;">
-        <li>忘了<b>定长</b>：<code>NOT 011</code> = <code>100</code>（3 位）<br><span style="color:var(--muted);">错！正确是 <code>10011</code>（5 位）—— 不先约定长度，NOT / 移位 / 循环移位的结果都不唯一</span></li>
+        <li>忘了<b>定长</b>：<code>NOT 011</code> = <code>100</code>（3 位）<br><span style="color:var(--muted);">错！正确是 <code>11100</code>（5 位）—— 不先约定长度，NOT / 移位 / 循环移位的结果都不唯一</span></li>
         <li>忘了<b>高位补 0</b>：<code>5</code> 写成 <code>101</code><br><span style="color:var(--muted);">错！正确是 <code>00101</code></span></li>
         <li>把位串当<b>十进制数</b>算</li>
       </ul>
@@ -1856,7 +1856,7 @@ LSHIFT-3 10101 = ?<br>
       <summary>展开答案 · 7 个坑 + 3 个保命习惯</summary>
       <div class="ans-body">
         <div style="font-size:13px; line-height:1.75;">
-          <b style="color:var(--red);">① 忘了定长</b> —— <code>NOT 011</code> 应是 <code>10011</code>（5 位），不是 <code>100</code><br>
+          <b style="color:var(--red);">① 忘了定长</b> —— <code>NOT 011</code> 应是 <code>11100</code>（5 位），不是 <code>100</code><br>
           <b style="color:var(--red);">② 高位没补 0</b> —— <code>5</code> 写成 <code>00101</code> 不是 <code>101</code><br>
           <b style="color:var(--red);">③ AND / OR 优先级搞反</b> —— <code>A OR B AND C</code><br>
           <b style="color:var(--red);">④ XOR 当 AND</b> —— 两者优先级<b>相同</b>，从左往右<br>
