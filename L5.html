@@ -695,7 +695,7 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
     <p class="subtitle">ACSL Junior Contest 2 · Bit-String Flicking · 22 页</p>
     <p style="margin-top:24px; padding:16px; background:rgba(124,58,237,.06); border-left:4px solid var(--purple); border-radius:8px; font-size:15px; line-height:1.7;">
       <b>本课重点</b><br>
-      1. <b>位串是什么</b> · 定长 5 位，高位补 0<br>
+      1. <b>位串是什么</b> · ACSL 约定 5 位，高位补 0<br>
       2. <b>NOT / AND / OR / XOR</b> · 逐位对齐算<br>
       3. <b>LSHIFT / RSHIFT</b> · 移位补 0，丢弃越界位<br>
       4. <b>LCIRC / RCIRC</b> · 循环移位，绕回来<br>
@@ -761,8 +761,9 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
     <div class="card" style="border-left:4px solid var(--purple);">
       <h3 style="color:var(--purple);">位串的三要素</h3>
       <div style="font-size:13.5px; line-height:1.7; margin-top:6px;">
-        <b>1 · 定长</b> —— 本课所有位串都是 <b>5 位</b>，短的<b>高位补 0</b><br>
+        <b>1 · 定长</b> —— ACSL 约定所有位串 <b>5 位</b>，短的<b>高位补 0</b><br>
         <span class="bits" style="font-size:13px;">101</span> → <span class="bits" style="font-size:13px;">00101</span><br>
+        <span style="color:var(--muted);">5 位是约定不是规定 —— 题目若给别的长度，按题目来</span><br>
         <b>2 · 对齐</b> —— 两个位串运算，<b>右边对齐</b>（都是 5 位，直接对齐）<br>
         <b>3 · 位置</b> —— 从右往左编号，第 0 位是最低位
       </div>
@@ -781,7 +782,7 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
     <div class="card" style="border-left:4px solid var(--red);">
       <h3 style="color:var(--red);">⚠️ 三个高频错</h3>
       <ul style="font-size:14px; line-height:1.75; padding-left:20px; margin-top:4px;">
-        <li>忘了<b>定长</b>：<code>NOT 011</code> = <code>100</code>（3 位）<br><span style="color:var(--muted);">错！正确是 <code>10011</code>（5 位）</span></li>
+        <li>忘了<b>定长</b>：<code>NOT 011</code> = <code>100</code>（3 位）<br><span style="color:var(--muted);">错！正确是 <code>10011</code>（5 位）—— 不先约定长度，NOT / 移位 / 循环移位的结果都不唯一</span></li>
         <li>忘了<b>高位补 0</b>：<code>5</code> 写成 <code>101</code><br><span style="color:var(--muted);">错！正确是 <code>00101</code></span></li>
         <li>把位串当<b>十进制数</b>算</li>
       </ul>
@@ -1147,6 +1148,8 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
           <span class="r-hit">规则 ②</span></li>
         <li>移完<b>长度不变</b>（还是 5 位）
           <span class="r-hit">规则 ③</span></li>
+        <li><b>n ≥ 5</b> 时所有位都被移出，结果恒为 <code>00000</code>
+          <span class="r-hit">规则 ④</span></li>
       </ol>
     </div>
 
