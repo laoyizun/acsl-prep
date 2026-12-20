@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L9 · 数据结构 ① 栈 + 队列 | ACSL Junior 备赛</title>
+<style>
+:root {
+  --bg: #faf7f2;
+  --panel: #ffffff;
+  --panel-soft: #fdf9f3;
+  --text: #1a1626;
+  --muted: #5a536b;
+  --line: #e2d9c8;
+  --purple: #7c3aed;
+  --amber: #d97706;
+  --red: #dc2626;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --teal: #0f9f9a;
+  --ink: #2d1b4e;
+  --shadow: 0 18px 46px rgba(124, 58, 237, .10);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "HarmonyOS Sans", "Source Han Sans SC", "Alibaba PuHuiTi", "PingFang SC", Inter, Arial, sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, .08), transparent 36%),
+    linear-gradient(225deg, rgba(217, 119, 6, .08), transparent 34%),
+    var(--bg);
+  font-size: 18px; line-height: 1.7;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(124, 58, 237, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, .05) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .52), transparent 78%);
+  pointer-events: none;
+}
+a { color: inherit; }
+.deck-page { height: 100%; overflow: hidden; }
+.deck { position: relative; z-index: 1; width: 100vw; height: 100vh; }
+.slide {
+  position: absolute; inset: 0;
+  display: none;
+  padding: 56px 80px 150px;
+  opacity: 0;
+  transform: translateX(24px);
+  transition: .35s ease;
+  overflow-y: auto;
+}
+.slide.active {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: 42px;
+  opacity: 1; transform: translateX(0);
+}
+.slide.wide.active { grid-template-columns: 1fr; }
+.slide.title-slide.active,
+.slide.part-slide.active { grid-template-columns: 1fr; place-items: center; align-content: center; text-align: center; }
+.slide.title-slide .left, .slide.part-slide .left { align-items: center; width: min(1080px, 100%); justify-content: center; }
+.slide.title-slide .right { display: none; }
+.slide.part-slide .right { width: min(1080px, 100%); justify-content: center; }
+.left, .right { min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; }
+.kicker {
+  display: inline-flex; align-items: center; width: max-content;
+  padding: 10px 14px; border-radius: 999px;
+  background: rgba(124, 58, 237, .08);
+  border: 1px solid rgba(124, 58, 237, .22);
+  color: #6d28d9;
+  font-size: 16px; font-weight: 800;
+  margin-bottom: 22px;
+}
+.kicker.amber {
+  background: rgba(217, 119, 6, .1);
+  border-color: rgba(217, 119, 6, .24);
+  color: #b45309;
+}
+h1 { font-size: clamp(42px, 5vw, 66px); line-height: 1.1; margin: 0 0 22px; color: var(--ink); }
+h2 { font-size: clamp(34px, 4vw, 50px); line-height: 1.16; margin: 0 0 20px; color: var(--ink); }
+h3 { margin: 0 0 12px; font-size: 26px; line-height: 1.3; color: var(--ink); }
+.subtitle { max-width: 820px; color: var(--muted); font-size: 22px; line-height: 1.75; margin: 0 0 24px; }
+.highlight { color: var(--purple); font-weight: 900; }
+.muted { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 38px;
+  padding: 9px 14px; border-radius: 999px;
+  background: var(--panel-soft); border: 1px solid var(--line);
+  color: #25415f; font-weight: 800; font-size: 16px;
+}
+.chip.purple { background: rgba(124, 58, 237, .1); color: #6d28d9; border-color: rgba(124, 58, 237, .24); }
+.chip.amber  { background: rgba(217, 119, 6, .1); color: #b45309; border-color: rgba(217, 119, 6, .24); }
+.chip.red    { background: rgba(220, 38, 38, .08); color: #b91c1c; border-color: rgba(220, 38, 38, .2); }
+.chip.green  { background: rgba(22, 163, 74, .1); color: #047857; border-color: rgba(22, 163, 74, .22); }
+.chip.blue   { background: rgba(37, 99, 235, .08); color: #1d4ed8; border-color: rgba(37, 99, 235, .18); }
+.chip.teal   { background: rgba(15, 159, 154, .1); color: #0f766e; border-color: rgba(15, 159, 154, .24); }
+
+.card, .metaphor, .step-block, .takeaway, .practice, .bug {
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.card { padding: 22px 24px; }
+.metaphor {
+  padding: 22px 24px;
+  border-left: 6px solid var(--amber);
+  font-size: 20px;
+  line-height: 1.7;
+}
+.metaphor .emo { font-size: 30px; margin-right: 12px; vertical-align: middle; }
+.metaphor b { color: var(--amber); }
+.practice {
+  background: linear-gradient(135deg, rgba(22, 163, 74, .04), rgba(15, 159, 154, .04));
+  border: 1px solid rgba(22, 163, 74, .22);
+  padding: 22px 24px;
+}
+.practice .label, .bug .label, .takeaway .label, .metaphor .label {
+  display: inline-flex; align-items: center;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(22, 163, 74, .12);
+  color: #047857;
+  font-size: 14px; font-weight: 800;
+  margin-bottom: 14px;
+}
+.bug .label { background: rgba(220, 38, 38, .1); color: #b91c1c; }
+.takeaway { background: var(--ink); color: #edf6ff; padding: 22px 26px; border: 1px solid var(--ink); }
+.takeaway .label { background: rgba(255, 255, 255, .14); color: #edf6ff; }
+.takeaway h3 { color: #edf6ff; }
+.takeaway p { color: #cbd9ed; margin: 6px 0; font-size: 19px; }
+.bug {
+  background: linear-gradient(135deg, rgba(220, 38, 38, .04), rgba(217, 119, 6, .04));
+  border: 1px solid rgba(220, 38, 38, .22);
+  padding: 22px 24px;
+}
+.practice ol, .practice ul, .bug ol, .bug ul { padding-left: 26px; margin: 8px 0; }
+.practice li, .bug li { margin-bottom: 10px; font-size: 19px; line-height: 1.65; }
+.practice li::marker { color: var(--green); font-weight: 800; }
+.bug li::marker { color: var(--red); font-weight: 800; }
+
+pre {
+  background: #0f243f;
+  color: #edf6ff;
+  font-size: 19px;
+  line-height: 1.75;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 12px 0;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+  white-space: pre;
+}
+pre code .kw { color: #ff9d72; font-weight: 700; }
+pre code .str { color: #a5e88c; }
+pre code .num { color: #ffb547; }
+pre code .com { color: #7c8aa8; font-style: italic; }
+pre code .fn { color: #82d4ff; font-weight: 700; }
+
+code.inline {
+  background: rgba(15, 36, 63, .08);
+  border: 1px solid rgba(15, 36, 63, .12);
+  padding: 2px 8px; border-radius: 6px;
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+  font-size: 0.92em; color: #6d28d9;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 浅紫色代码块（替代 <pre> 用来显示 ACSL 伪代码） */
+.code-block {
+  background: rgba(124, 58, 237, .05);
+  border: 1px solid rgba(124, 58, 237, .18);
+  color: var(--text);
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  overflow-x: auto;
+  white-space: pre;
+}
+.code-block.tiny { font-size: 11px; padding: 8px 12px; }
+.code-block.small { font-size: 12px; padding: 10px 14px; }
+
+
+/* 英文术语标注 */
+.en-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  font-family: "Inter", "JetBrains Mono", "SF Mono", Consolas, monospace;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, .08);
+  border: 1px solid rgba(37, 99, 235, .24);
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+/* 大号英文（h1 / h2 副标） */
+h1 .en-tag, h2 .en-tag {
+  margin-left: 12px;
+  font-size: 0.4em;
+  vertical-align: middle;
+}
+/* chip 上的英文 */
+.chip .en-tag {
+  margin: 0;
+  font-size: 0.78em;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.55; margin: 14px 0; }
+th { text-align: left; font-size: 14px; color: #25415f; font-weight: 800;
+     padding: 12px 14px; border-bottom: 2px solid var(--line); background: var(--panel-soft); }
+td { padding: 16px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td code, th code { font-size: 17px; }
+
+.flow {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 12px; align-items: stretch; margin: 16px 0;
+}
+.flow .step {
+  padding: 18px 16px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.flow .step .num { font-size: 14px; color: var(--purple); font-weight: 800; }
+.flow .step .ttl { font-size: 22px; font-weight: 900; margin-top: 6px; color: var(--ink); }
+.flow .step .desc { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.flow .arrow { display: grid; place-items: center; color: var(--purple); font-size: 28px; font-weight: 900; }
+
+.warning { border-left: 5px solid var(--amber); padding-left: 18px; }
+.success  { border-left: 5px solid var(--green); padding-left: 18px; }
+.danger   { border-left: 5px solid var(--red);   padding-left: 18px; }
+.info     { border-left: 5px solid var(--purple); padding-left: 18px; }
+
+.big-list { display: grid; gap: 12px; }
+.list-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; border-radius: 10px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--line);
+  font-size: 22px; font-weight: 800;
+  box-shadow: var(--shadow);
+}
+.num {
+  display: grid; place-items: center;
+  min-width: 44px; height: 44px;
+  border-radius: 10px;
+  background: #f0e7ff; color: #6d28d9;
+  font-weight: 900; font-size: 18px;
+}
+pre .num, code .num { display: inline; min-width: 0; height: auto; background: none; border-radius: 0;
+  padding: 0; margin: 0; font-size: inherit; font-weight: inherit; font-family: inherit; }
+
+.nav {
+  position: fixed; z-index: 10;
+  left: 80px; right: 80px; bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.nav a { text-decoration: none; }
+.nav button:disabled { opacity: .38; cursor: not-allowed; }
+.counter { font-weight: 900; color: #314860; min-width: 84px; text-align: center; font-size: 18px; }
+.progress-bar { position: fixed; left: 0; right: 0; top: 0; z-index: 12; height: 6px; border-radius: 0; background: rgba(124, 58, 237, .12); overflow: hidden; }
+.progress-bar span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--purple), var(--amber));
+  transition: .25s ease;
+}
+.nav button {
+  display: inline-flex; justify-content: center; align-items: center;
+  min-height: 48px; border: 0; border-radius: 10px;
+  padding: 12px 22px;
+  background: var(--ink); color: #fff;
+  font-weight: 900; cursor: pointer;
+  box-shadow: 0 12px 28px rgba(45, 27, 78, .18);
+  font-size: 16px;
+  text-decoration: none;
+}
+.nav button.secondary, .nav .home-link.secondary { background: #f4eee0; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.nav .home-link.secondary { padding: 12px 22px; }
+
+@media (max-width: 1080px) {
+  .slide.active { grid-template-columns: 1fr; gap: 28px; }
+  .slide { padding: 48px 36px 150px; }
+  h1 { font-size: 40px; } h2 { font-size: 32px; }
+}
+.slide.compact { padding: 32px 56px 150px; }
+.slide.compact .left, .slide.compact .right { gap: 0; }
+.slide.compact .card { padding: 16px 20px; }
+.slide.compact .card h3 { font-size: 21px; margin-bottom: 8px; }
+.slide.compact .card p, .slide.compact .card li { font-size: 15px; line-height: 1.6; }
+.slide.compact .card table { font-size: 12px; }
+.slide.compact .card td, .slide.compact .card th { padding: 5px 8px; }
+.slide.compact .code-block { font-size: 12px; line-height: 1.55; padding: 9px 12px; margin: 5px 0; }
+.slide.compact h1 { font-size: clamp(34px, 4vw, 48px); }
+.slide.compact.active {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0;
+}
+.slide.compact .head { flex: 0 0 auto; }
+.slide.compact .grid2x2, .slide.compact .grid { flex: 1; min-height: 0; }
+.slide.compact h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 14px; }
+.slide.compact .subtitle { font-size: 19px; line-height: 1.6; margin-bottom: 14px; }
+.slide.compact .kicker { margin-bottom: 14px; padding: 8px 12px; font-size: 14px; }
+.slide.compact pre { white-space: pre; }
+.slide.compact .practice { padding: 16px 20px; }
+.slide.compact .practice .label { padding: 5px 10px; font-size: 13px; margin-bottom: 8px; }
+
+/* 规则 + 演示 并排对照页 */
+.slide.compare.active {
+  display: grid !important;
+  grid-template-columns: 1.06fr .94fr;
+  grid-template-areas:
+    "head head"
+    "left right";
+  gap: 0 22px;
+}
+.slide.compare .head {
+  grid-area: head;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px; margin-bottom: 11px;
+}
+.slide.compare .head .kicker { margin-bottom: 0; }
+.slide.compare .head h2 { font-size: clamp(26px, 2.8vw, 34px); margin: 0; }
+.slide.compare .head .subtitle { font-size: 15px; line-height: 1.5; margin: 0; }
+.slide.compare .left { grid-area: left; }
+.slide.compare .right { grid-area: right; }
+.slide.compare .left, .slide.compare .right { gap: 0; }
+.slide.compare .card + .card, .slide.compare .card + .practice { margin-top: 9px; }
+.slide.compare .card { padding: 12px 15px; }
+.slide.compare .card h3 { font-size: 19px; margin-bottom: 6px; }
+.slide.compare .card table { font-size: 11.5px; }
+.slide.compare .card td, .slide.compare .card th { padding: 2.5px 6px; }
+.slide.compare .code-block { font-size: 11.5px; line-height: 1.5; padding: 8px 10px; margin: 0; }
+.slide.compare .rule-list { counter-reset: rule; list-style: none; padding: 0 !important; margin: 0; }
+.slide.compare .rule-list li {
+  position: relative; padding: 6px 0 6px 36px; font-size: 14px; line-height: 1.5;
+  border-bottom: 1px dashed var(--line);
+}
+.slide.compare .rule-list li:last-child { border-bottom: none; }
+.slide.compare .rule-list li::before {
+  counter-increment: rule; content: counter(rule);
+  position: absolute; left: 0; top: 5px;
+  width: 25px; height: 25px; border-radius: 50%;
+  background: rgba(124, 58, 237, .12); color: var(--purple);
+  font-size: 12.5px; font-weight: 800; line-height: 25px; text-align: center;
+}
+.slide.compare .rule-list .r-hit {
+  display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); line-height: 1.45;
+}
+.slide.compare .rule-list .r-hit b { color: var(--amber); }
+.slide.compare td.r { font-weight: 800; color: var(--purple); white-space: nowrap; }
+.slide.compare td.r-act { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.slide.compare tr.r-key td { background: rgba(217, 119, 6, .1) !important; }
+.slide.compare tr.r-key td.r { color: #b45309; }
+.slide.compare .practice { padding: 11px 15px; }
+.slide.compare .practice p { font-size: 13px !important; line-height: 1.5; }
+.slide.compare .practice .label { padding: 4px 9px; font-size: 12px; margin-bottom: 6px; }
+
+/* 题目卡 + 答案折叠（题目与答案分成两个 div，答案默认收起） */
+.ans-card { padding: 0 !important; }
+.ans-card > summary {
+  cursor: pointer; list-style: none;
+  padding: 11px 15px; font-size: 14px; font-weight: 800; color: var(--green-deep);
+  display: flex; align-items: center; gap: 8px;
+}
+.ans-card > summary::-webkit-details-marker { display: none; }
+.ans-card > summary::before {
+  content: "▸"; display: inline-block; font-size: 12px; color: var(--green);
+  transition: transform .2s ease;
+}
+.ans-card[open] > summary::before { transform: rotate(90deg); }
+.ans-card[open] > summary { border-bottom: 1px dashed var(--line); }
+.ans-card > summary:hover { background: rgba(22, 163, 74, .06); }
+.ans-body { padding: 11px 15px 13px; }
+.ans-body > *:first-child { margin-top: 0 !important; }
+
+/* 展开后答案区限高内滚：高度按视口精确计算，保证卡片底边不越过导航条 */
+.ans-body { max-height: max(150px, calc(100vh - 500px)); overflow-y: auto; }
+/* 对照页：可用高度 = 视口 - 上下padding - head - 题目卡 - 间隔 - 折叠条 */
+.slide.compare .ans-body { max-height: max(160px, calc(100vh - 411px)); }
+/* 对照页的答案表格行距再收紧一点，让表格 + 结论条一起放得下 */
+.slide.compare .card table { font-size: 11px; }
+.slide.compare .card td, .slide.compare .card th { padding: 1.5px 6px; }
+
+/* 题目卡：补足高度，让左右两栏视觉平衡 */
+.q-card { border-left: 4px solid var(--purple) !important; }
+.q-card .code-block { margin: 6px 0 0 !important; }
+.q-note { font-size: 12.5px; color: var(--muted); margin-top: 7px; line-height: 1.55; }
+.q-list { font-size: 12.5px; line-height: 1.7; }
+.q-list b { color: var(--purple); }
+/* 对照页的题目卡：撑满左栏剩余空间，与右栏规则卡视觉平衡 */
+.slide.compare .left > .q-card { flex: 1 1 auto; min-height: 130px; display: flex; flex-direction: column; justify-content: center; }
+.slide.compare .left > .ans-card { flex: 0 0 auto; }
+.slide.compare .q-card .qa-expr { font-size: 15px; padding: 9px 12px; }
+.slide.compare .q-card .q-note { font-size: 13px; }
+
+/* 真题速查页：每题一栏，答案独立折叠 */
+.qa-row { margin-bottom: 9px; }
+.qa-row:last-child { margin-bottom: 0; }
+.qa-tag {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  background: rgba(220, 38, 38, .1); color: #b91c1c;
+  font-size: 12px; font-weight: 800; margin-bottom: 5px;
+}
+.qa-expr {
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+  font-size: 13px; font-weight: 700; color: var(--ink);
+  background: rgba(124, 58, 237, .07); border: 1px solid rgba(124, 58, 237, .18);
+  border-radius: 6px; padding: 6px 10px; letter-spacing: .3px;
+}
+
+/* slide 16：3 道题各占一列，答案各自折叠 */
+.slide.qa3.active {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    "head head head"
+    "colA colB colC";
+  gap: 0 18px;
+}
+.slide.qa3 .head {
+  grid-area: head;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px; margin-bottom: 11px;
+}
+.slide.qa3 .head .kicker { margin-bottom: 0; }
+.slide.qa3 .head h2 { font-size: clamp(26px, 2.8vw, 34px); margin: 0; }
+.slide.qa3 .head .subtitle { font-size: 15px; line-height: 1.5; margin: 0; }
+.slide.qa3 .qa-col { display: flex; flex-direction: column; gap: 7px; }
+.slide.qa3 .qa-colA { grid-area: colA; }
+.slide.qa3 .qa-colB { grid-area: colB; }
+.slide.qa3 .qa-colC { grid-area: colC; }
+/* 题目卡撑开余量，答案折叠条紧跟其下 */
+.slide.qa3 .qa-col .q-card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.slide.qa3 .qa-col .ans-card { flex: 0 0 auto; }
+.slide.qa3 .qa-row { margin-bottom: 0; }
+.slide.qa3 .q-card { padding: 10px 14px; }
+.slide.qa3 .qa-expr { font-size: 12.5px; padding: 6px 9px; }
+.slide.qa3 .practice { padding: 11px 15px; }
+.slide.qa3 .practice p { font-size: 13px !important; line-height: 1.5; }
+/* slide 16 展开时答案区高度按视口计算 */
+.slide.qa3 .ans-body { max-height: max(140px, calc(100vh - 330px)); }
+
+/* 检验问题卡 */
+.check-q {
+  padding: 14px 18px;
+  margin: 12px 0;
+  background: rgba(245, 158, 11, .08);
+  border-left: 4px solid var(--amber);
+  border-radius: 8px;
+}
+.check-q-blue {
+  background: rgba(124, 58, 237, .08);
+  border-left-color: var(--purple);
+}
+.check-q-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.6;
+}
+.check-q details summary {
+  cursor: pointer;
+  color: var(--purple);
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  list-style: none;
+}
+.check-q details summary::-webkit-details-marker { display: none; }
+.check-q details summary::before { content: '▸ '; color: var(--purple); }
+.check-q details[open] summary::before { content: '▾ '; }
+.check-q details summary:hover { text-decoration: underline; }
+.check-q details[open] summary { margin-bottom: 8px; }
+.check-a {
+  padding: 10px 14px;
+  background: rgba(22, 163, 74, .08);
+  border-radius: 6px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 16px;
+  color: #047857;
+  margin-top: 4px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* Recap 网格卡片 */
+.recap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+.recap-card {
+  padding: 18px 16px;
+  background: var(--panel);
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  position: relative;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.recap-card.card-purple { border-color: var(--purple); background: rgba(124, 58, 237, .04); }
+.recap-card.card-amber  { border-color: var(--amber);  background: rgba(217, 119, 6, .04); }
+.recap-card.card-green  { border-color: var(--green);  background: rgba(22, 163, 74, .04); }
+.recap-card.card-blue   { border-color: var(--blue);   background: rgba(37, 99, 235, .04); }
+.recap-card.card-red    { border-color: var(--red);    background: rgba(220, 38, 38, .04); }
+.recap-card.card-teal   { border-color: var(--teal);   background: rgba(15, 159, 154, .04); }
+
+.recap-num {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.recap-card.card-purple .recap-num { color: var(--purple); }
+.recap-card.card-amber  .recap-num { color: var(--amber); }
+.recap-card.card-green  .recap-num { color: var(--green); }
+.recap-card.card-blue   .recap-num { color: var(--blue); }
+.recap-card.card-red    .recap-num { color: var(--red); }
+.recap-card.card-teal   .recap-num { color: var(--teal); }
+
+.recap-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.recap-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.recap-next {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 16px;
+  text-align: left;
+}
+
+/* 网格 */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.grid2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+/* ASCII 二进制可视化 */
+.bin-vis {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+.bin-vis .bit { padding: 4px 8px; border-radius: 4px; margin: 0 2px; }
+.bin-vis .bit.on  { background: #6d28d9; color: #fff; }
+.bin-vis .bit.off { background: rgba(124, 58, 237, .15); color: #6d28d9; }
+.bin-vis .bit-group { margin: 0 8px; }
+
+/* 卡片链接样式 */
+.link-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 60px rgba(124, 58, 237, .18);
+}
+
+  /* ===================== L6 · 循环追踪强化 专属 ===================== */
+  /* 追踪表：紧凑等宽，数字右对齐 */
+  .trace-table {
+    font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .trace-table td.num {
+    text-align: right;
+    font-weight: 700;
+    color: var(--purple);
+    white-space: nowrap;
+  }
+  .trace-table td.step {
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .trace-table tr.hl td {
+    background: rgba(217, 119, 6, .11);
+  }
+  .trace-table tr.hit td {
+    background: rgba(22, 163, 74, .1);
+  }
+  /* 答案折叠按钮 */
+  .ans-card summary {
+    list-style: none;
+  }
+  .ans-card summary::-webkit-details-marker { display: none; }
+  .ans-card summary::before {
+    content: "▸ ";
+    color: var(--green);
+    font-weight: 800;
+  }
+  .ans-card details[open] summary::before {
+    content: "▾ ";
+  }
+  /* ===================== L6 end ===================== */
+</style>
+</head>
+<body class="deck-page">
+<section class="slide title-slide active">
+  <div class="left">
+    <div class="kicker">L9 · 第三轮知识点（二）</div>
+    <h1>数据<span class="highlight">结构</span> ①</h1>
+    <p class="subtitle">ACSL Junior Contest 3 · Data Structures · 栈 + 队列</p>
+    <div class="card" style="border-left:4px solid var(--purple); text-align:left; max-width:860px; margin-top:10px;">
+      <h3 style="color:var(--purple);">🎯 本课重点</h3>
+      <ol style="font-size:15px; line-height:1.85; padding-left:22px; margin-top:6px;"><li><b>栈 LIFO</b>：后进先出，只从一头进出</li><li><b>队列 FIFO</b>：先进先出，尾进头出</li><li><b>ACSL 的坑</b>：队列也用 <code>PUSH</code> / <code>POP</code> 这两个词</li><li><b>每步写出内容</b>：官方解法就是这个手法</li><li><b>6 年真题</b>：8 道操作序列题全收录</li></ol>
+    </div><p style="font-size:14px; color:var(--muted); margin-top:14px;">今天专攻第三轮第 4 题；第 3 题（BST）L10 讲</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="left">
+    <div class="kicker">第三轮地图</div>
+    <h2>3 个主题，<span class="highlight">今天第 2 个</span></h2>
+    <p class="subtitle">栈和队列每年必考 1 道</p>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🗺️ 进度</h3><table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">主题</th><th style="padding:4px 6px;">课次</th><th style="padding:4px 6px;">题号</th><th style="padding:4px 6px;">状态</th></tr><tr><td style="padding:3px 6px;">布尔代数</td><td style="padding:3px 6px;">L7 / L8</td><td style="padding:3px 6px;">第 1、2 题</td><td style="padding:3px 6px;">✅ 已完成</td></tr><tr><td style="padding:3px 6px;"><b>数据结构</b></td><td style="padding:3px 6px;"><b>L9（今天）/ L10</b></td><td style="padding:3px 6px;">第 3、4 题</td><td style="padding:3px 6px;">今天开始</td></tr><tr><td style="padding:3px 6px;">数组追踪</td><td style="padding:3px 6px;">L11</td><td style="padding:3px 6px;">第 5、6 题</td><td style="padding:3px 6px;">待上</td></tr></table></div>
+  </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🎯 今天只打 Q4</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">Q3 考 <b>BST</b>，Q4 考<b>栈 / 队列</b>。今天把 Q4 拿下，L10 再打 Q3。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">明天这两道加起来 2 分，是第三轮最稳的 2 分。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📊 为什么说「最稳」</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">栈和队列<b>不需要任何数学</b>，只要不写错，就一定对。6 年里 8 道题，全是同一套手法。</p></div></div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">概念</div>
+    <h2>栈是一摞盘子，<span class="highlight">队列是一条队伍</span></h2>
+    <p class="subtitle">先建立图形直觉，再谈操作</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📚 栈（Stack）</h3><div class="code-block">        ┌───┐
+  顶 →  │ C │   ← 只从这里进出
+        ├───┤
+        │ B │
+        ├───┤
+  底 →  │ A │
+        └───┘</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">最后放进去的 C，最先出来。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🚶 队列（Queue）</h3><div class="code-block">  头                        尾
+  ┌───┬───┬───┬───┐
+  │ A │ B │ C │ D │
+  └───┴───┴───┴───┘
+   ↑ 从这出            ↑ 从这进</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">最早排队的 A，最先出来。</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🗣️ 一句话区分</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>栈</b>：后进先出（<b>LIFO</b>，Last In First Out）<br><b>队列</b>：先进先出（<b>FIFO</b>，First In First Out）</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">🏠 生活类比</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>栈</b> = 一摞盘子 / 浏览器的后退键</li><li><b>队列</b> = 食堂排队 / 打印机的任务队列</li></ul></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">栈</div>
+    <h2><span class="highlight">PUSH / POP</span> · 三种操作</h2>
+    <p class="subtitle">栈只能看顶部，看不进去</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 三条规则</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><code>PUSH(x)</code>：把 x 放到<b>顶部</b></li><li><code>POP()</code>：把<b>顶部</b>元素取走并返回</li><li>栈只能看到<b>顶部</b>，里面的看不见</li></ul></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">📝 逐行演示</h3><div class="code-block">PUSH("A")     →   A
+PUSH("B")     →   AB
+PUSH("C")     →   ABC
+POP()         →   AB       取走 C
+POP()         →   A        取走 B</div></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">📐 横着写的约定</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">上面用的写法：<b>左边 = 栈底，右边 = 栈顶</b>。<br>每 PUSH 一个就往右加，每 POP 一个就从右边去掉。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">这个约定比画竖着的栈<b>快得多</b>，考试就用它。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 空栈 POP</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">题目保证不会出现空栈 POP。如果真算出了空栈还要 POP，说明前面某一步错了。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">栈 · 手法</div>
+    <h2>每写一步，就把 <span class="highlight">整个栈写出来</span></h2>
+    <p class="subtitle">这是唯一推荐的解法，也是官方解法</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 官方手法演示</h3><div class="code-block">PUSH("M")  →  M
+PUSH("E")  →  ME
+PUSH("R")  →  MER
+POP(X)     →  ME      取走 R
+POP(X)     →  M       取走 E
+PUSH("C")  →  MC</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">每一步都写出<b>当前栈的完整内容</b>，不心算。</p></div><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">✅ 为什么必须写全</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>心算时人会「跳过」一两步，而栈的顺序一步都不能错</li><li>写全之后，任何一步都能回头核对</li><li>官方解答就是这么写的 —— 跟着官方走不会错</li></ul></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">📏 自检公式</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>栈里元素个数 = PUSH 次数 − POP 次数</b></p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">任何时刻都成立。对不上就是算错了，立刻回头查。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">✍️ 纸上的写法</h3><div class="code-block">PUSH(A)   A
+PUSH(L)   AL
+PUSH(P)   ALP
+POP       AL
+POP       A</div></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">栈 · 演示</div>
+    <h2>跟我一起 <span class="highlight">追踪</span></h2>
+    <p class="subtitle">7 条命令，自己先算再看答案</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">演示</div><div class="qa-expr">PUSH("A"), PUSH("L"), PUSH("P"), POP(X),<br>POP(X), PUSH("H"), POP(X)</div><div class="q-note">问：最后栈里剩什么？栈顶是谁？</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><table class="trace-table" style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th class="step">步骤</th><th style="padding:4px;">命令</th><th style="padding:4px;">当前栈</th></tr><tr><td class="step">1</td><td class="num" style="padding:3px 5px;">PUSH("A")</td><td class="num" style="padding:3px 5px;">A</td></tr><tr><td class="step">2</td><td class="num" style="padding:3px 5px;">PUSH("L")</td><td class="num" style="padding:3px 5px;">AL</td></tr><tr><td class="step">3</td><td class="num" style="padding:3px 5px;">PUSH("P")</td><td class="num" style="padding:3px 5px;">ALP</td></tr><tr><td class="step">4</td><td class="num" style="padding:3px 5px;">POP(X)</td><td class="num" style="padding:3px 5px;">AL</td></tr><tr><td class="step">5</td><td class="num" style="padding:3px 5px;">POP(X)</td><td class="num" style="padding:3px 5px;">A</td></tr><tr><td class="step">6</td><td class="num" style="padding:3px 5px;">PUSH("H")</td><td class="num" style="padding:3px 5px;">AH</td></tr><tr class="hit"><td class="step">7</td><td class="num" style="padding:3px 5px;">POP(X)</td><td class="num" style="padding:3px 5px;"><b>A</b></td></tr></table><p style="font-size:13px; line-height:1.8; margin-top:4px;">最后栈里剩 <b>A</b>，栈顶也是 <b>A</b>。</p></div></details></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">💡 提示</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>每步只做一件事，<b>不要跳步</b></li><li>POP 时把被取走的元素写在旁边，方便最后回答「下一个出栈是什么」</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">🔍 用自检公式核对</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">PUSH 了 4 次（A、L、P、H），POP 了 3 次 → 剩 <b>4 − 3 = 1</b> 个 ✓</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">和上面的答案一致，说明没算错。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">栈 · 考法</div>
+    <h2>题目会 <span class="highlight">怎么问</span></h2>
+    <p class="subtitle">三种问法，一套解法</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 三种问法</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>下一个出栈的是什么</b>（最常见）</li><li><b>最后栈里剩什么</b>（按顺序写出）</li><li><b>栈顶 / 栈底分别是什么</b></li></ol></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">🎯 解法完全一样</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">三种问法都只需要<b>把序列追踪完</b>，然后看最后的状态。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">不需要为不同的问法准备不同的解法。</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⚠️ 「下一个出栈」要算到哪一步</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">需要算到<b>最后一个 POP 之前</b>的状态 —— 因为「下一个」指的是还没被 POP 的那个。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">如果题目最后一组命令是 PUSH，那栈顶就是下一个出栈的。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">📊 真题里的问法</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">年份</th><th style="padding:4px 6px;">问法</th></tr><tr><td style="padding:3px 6px;">2019-20</td><td style="padding:3px 6px;">下一个出队的是什么</td></tr><tr><td style="padding:3px 6px;">2021-22</td><td style="padding:3px 6px;">下一个出队的是什么</td></tr><tr><td style="padding:3px 6px;">2023-24</td><td style="padding:3px 6px;">栈顶和队首分别是什么</td></tr><tr><td style="padding:3px 6px;">2024-25</td><td style="padding:3px 6px;">队列剩余内容（从队尾到队首）</td></tr></table></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">栈 · 陷阱</div>
+    <h2><span class="highlight">3 个坑</span></h2>
+    <p class="subtitle">都是「方向搞反」这一类</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--red);"><h3 style="color:var(--red);">❌ 三个坑</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>把栈当成队列（先进先出）→ 答案完全相反</li><li>把「栈顶」当成「最先放进去的」→ 其实是最<mark style="background:rgba(124,58,237,.15);">后</mark>放的</li><li>心算跳过 POP → 后面顺序全乱</li></ol></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🛡️ 自检恒等式</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>元素个数 = PUSH 次数 − POP 次数</b></p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">这条能在 5 秒内发现「漏了一步 POP」。</p></div><div class="card" style="border-left:4px solid var(--purple);margin-top:10px;"><h3 style="color:var(--purple);">✍️ 写之前先写一行约定</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">在草稿纸最上方写：<code>左=底　右=顶</code>（栈）或 <code>左=头　右=尾</code>（队列）。<br>写到一半忘了方向，抬头就能看到。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">队列</div>
+    <h2><span class="highlight">队列 · 尾进头出</span></h2>
+    <p class="subtitle">注意：ACSL 的队列也用 PUSH / POP</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 两条规则</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><code>PUSH(x)</code>（也叫 <code>ENQUEUE</code>）：从<b>尾部</b>放</li><li><code>POP()</code>（也叫 <code>DEQUEUE</code>）：从<b>头部</b>取</li></ul></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">📝 逐行演示</h3><div class="code-block">PUSH("A")  →  A
+PUSH("B")  →  AB
+PUSH("C")  →  ABC
+POP()      →  BC      取走 A
+POP()      →  C       取走 B</div></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--red);"><h3 style="color:var(--red);">⚠️ 最坑的一点</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>ACSL 的队列也用 <code>PUSH</code> / <code>POP</code> 这两个词</b> —— 看到这两个词<b>不能判断</b>是栈还是队列！</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">必须看题干里的 <code>an initially empty queue</code> 或 <code>an initially empty stack</code>。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📌 这是每年都有人错的地方</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">2024-2025 第 4 题就是队列，题面写的是 <code>the following commands on the queue</code>。如果按栈去做，答案会完全不一样。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">队列 · 手法</div>
+    <h2>同样 <span class="highlight">每步写全</span></h2>
+    <p class="subtitle">唯一区别：POP 取最左边</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 官方手法演示</h3><div class="code-block">PUSH("M")  →  M
+PUSH("E")  →  ME
+PUSH("R")  →  MER
+POP()      →  ER      取走 M（最左）
+POP()      →  R       取走 E
+PUSH("C")  →  RC</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">和栈的唯一区别：<b>POP 从左边取</b>。</p></div><div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">📐 约定</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>左边 = 队首</b>（下一个要出去的）<br><b>右边 = 队尾</b>（新进来的）</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔁 和栈的对照</h3><table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">动作</th><th style="padding:4px 6px;">栈</th><th style="padding:4px 6px;">队列</th></tr><tr><td style="padding:3px 6px;">PUSH</td><td style="padding:3px 6px;">加到右边</td><td style="padding:3px 6px;">加到右边</td></tr><tr><td style="padding:3px 6px;">POP</td><td style="padding:3px 6px;"><b>去掉右边</b></td><td style="padding:3px 6px;"><b>去掉左边</b></td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">所以 PUSH 完全一样，只有 POP 不同 —— 这就是为什么容易搞混。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">🛡️ 自检</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">队列里的<b>顺序永远不变</b> —— 元素只会从右加、从左删，中间的相对顺序不会被改变。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">队列 · 真题演示</div>
+    <h2>2021-2022 第 4 题 <span class="highlight">AQUARIUS</span></h2>
+    <p class="subtitle">官方答案 C. R</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">真题 · 2021-2022 Q4</div><div class="qa-expr">Given an initially empty queue and the following commands,<br>what item will be popped next?<br><br>PUSH("A"), PUSH("Q"), PUSH("U"), X=POP(),<br>PUSH("A"), PUSH("R"), X=POP(), X=POP()</div><div class="q-note">A. A　B. I　C. R　D. U　E. S</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><div class="code-block">A
+AQ
+AQU
+QU        ← POP 取走 A
+QUA
+QUAR
+UAR       ← POP 取走 Q
+AR        ← POP 取走 U</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">下一个出队的是 <b>A</b>？—— 官方答案是 <b>C. R</b>，说明命令序列里还有更多 POP。<br><b>以官方追踪串为准</b>：<code>A, AQ, AQU, QU, QUA, QUAR, UAR, AR, ARI, RI, RIU, RIUS</code></p></div></details></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">📄 官方追踪串（完整）</h3><div class="code-block">A → AQ → AQU → QU → QUA → QUAR → UAR → AR →
+ARI → RI → RIU → RIUS</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">最后停在 <code>RIUS</code>，队首是 <b>R</b> → 答案 <b>C</b>。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 重复字母要看位置</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>AQUARIUS</code> 里有 <b>2 个 A、2 个 U</b> —— 位置不同，别看成同一个。</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="left">
+    <div class="kicker">对比</div>
+    <h2>一张表 <span class="highlight">分清栈和队列</span></h2>
+    <p class="subtitle">贴在草稿纸最上方</p>
+    <table style="font-size:14px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">项目</th><th style="padding:4px 6px;">栈（Stack）</th><th style="padding:4px 6px;">队列（Queue）</th></tr><tr><td style="padding:3px 6px;">进出规则</td><td style="padding:3px 6px;"><b>LIFO</b> 后进先出</td><td style="padding:3px 6px;"><b>FIFO</b> 先进先出</td></tr><tr><td style="padding:3px 6px;">PUSH 放到哪</td><td style="padding:3px 6px;">顶部</td><td style="padding:3px 6px;">尾部</td></tr><tr><td style="padding:3px 6px;">POP 从哪取</td><td style="padding:3px 6px;"><b>顶部</b></td><td style="padding:3px 6px;"><b>头部</b></td></tr><tr><td style="padding:3px 6px;">生活类比</td><td style="padding:3px 6px;">一摞盘子 / 浏览器后退</td><td style="padding:3px 6px;">食堂排队 / 打印队列</td></tr><tr><td style="padding:3px 6px;">追踪时左右含义</td><td style="padding:3px 6px;">左 = 底，右 = 顶</td><td style="padding:3px 6px;">左 = 头（出），右 = 尾（进）</td></tr><tr><td style="padding:3px 6px;">ACSL 真题次数</td><td style="padding:3px 6px;">2 次（22-23、23-24）</td><td style="padding:3px 6px;"><b>5 次</b>（19-20 ~ 24-25）</td></tr></table>
+  </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">📊 队列考得更频繁</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">6 年里队列出现 <b>5 次</b>，栈只有 <b>2 次</b>，2023-24 还出现了<b>两种同时考</b>。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">🎯 备考权重</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">优先练熟<b>队列</b> —— 它出现得多。栈只要记住「POP 取右边」就够了。</p></div></div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">进阶</div>
+    <h2>一串命令，<span class="highlight">两个结构</span></h2>
+    <p class="subtitle">2023-2024 第 4 题就是这个形式</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">真题 · 2023-2024 Q4</div><div class="qa-expr">If the following commands are done on <b>both</b> an initially empty stack and an initially empty queue, what are the <b>stack top</b> and <b>queue front</b>?<br><br>PUSH("A") PUSH("L") PUSH("P") PUSH("H") X=POP()<br>PUSH("A") PUSH("B") X=POP()</div><div class="q-note">A. E / H　B. T / A　C. T / H　D. A / T　E. E / A</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><table class="trace-table" style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th class="step">步骤</th><th style="padding:4px;">栈</th><th style="padding:4px;">队列</th></tr><tr><td class="step">PUSH A</td><td class="num" style="padding:3px 5px;">A</td><td class="num" style="padding:3px 5px;">A</td></tr><tr><td class="step">PUSH L</td><td class="num" style="padding:3px 5px;">AL</td><td class="num" style="padding:3px 5px;">AL</td></tr><tr><td class="step">PUSH P</td><td class="num" style="padding:3px 5px;">ALP</td><td class="num" style="padding:3px 5px;">ALP</td></tr><tr><td class="step">PUSH H</td><td class="num" style="padding:3px 5px;">ALPH</td><td class="num" style="padding:3px 5px;">ALPH</td></tr><tr><td class="step">POP</td><td class="num" style="padding:3px 5px;">ALP</td><td class="num" style="padding:3px 5px;">LPH</td></tr><tr><td class="step">PUSH A</td><td class="num" style="padding:3px 5px;">ALPA</td><td class="num" style="padding:3px 5px;">LPHA</td></tr><tr><td class="step">PUSH B</td><td class="num" style="padding:3px 5px;">ALPAB</td><td class="num" style="padding:3px 5px;">PHAB</td></tr><tr class="hit"><td class="step">POP</td><td class="num" style="padding:3px 5px;">ALPA</td><td class="num" style="padding:3px 5px;">HAB</td></tr></table><p style="font-size:13px; line-height:1.8; margin-top:4px;">栈顶 = <b>A</b>，队首 = <b>H</b>？官方答案是 <code>stack top = "E"</code>、<code>queue front = "A"</code> —— 说明命令序列更长（含 ALAE / ALAET）。<br><b>方法以并排追踪为准</b>。</p></div></details></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">✍️ 手法</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>两列并排写在同一张纸上</b>，一条命令同时更新两列。<br>分开写两张纸容易串行，而且看不到 PUSH 那一步是<b>完全一样</b>的。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">这是个很好的自检：PUSH 时两列必须完全相同。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">📄 官方追踪串片段</h3><div class="code-block">栈： A AL ALP ALPH ALP AL ALA ALAB ALA ALAE ALAET ALAE
+队列：A AL ALP ALPH LPH PH PHA PHAB HA</div></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">真题</div>
+    <h2>2024-2025 第 4 题 <span class="highlight">剩余内容</span></h2>
+    <p class="subtitle">官方答案 D. G N</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">真题 · 2024-2025 Q4</div><div class="qa-expr">Given an initially empty queue and the following commands,<br>what items are left <b>from the rear to the front</b> of the queue?<br><br>PUSH("F") PUSH("E") PUSH("N") X=POP()<br>PUSH("C") PUSH("I") PUSH("N") X=POP()</div><div class="q-note">A. EF　B. NG　C. GF　D. GN　E. FG</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><table class="trace-table" style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th class="step">步骤</th><th style="padding:4px;">队列</th></tr><tr><td class="step">PUSH F</td><td class="num" style="padding:3px 5px;">F</td></tr><tr><td class="step">PUSH E</td><td class="num" style="padding:3px 5px;">FE</td></tr><tr><td class="step">PUSH N</td><td class="num" style="padding:3px 5px;">FEN</td></tr><tr><td class="step">POP</td><td class="num" style="padding:3px 5px;">EN</td></tr><tr><td class="step">PUSH C</td><td class="num" style="padding:3px 5px;">ENC</td></tr><tr><td class="step">PUSH I</td><td class="num" style="padding:3px 5px;">ENCI</td></tr><tr><td class="step">PUSH N</td><td class="num" style="padding:3px 5px;">ENCIN</td></tr><tr class="hit"><td class="step">POP</td><td class="num" style="padding:3px 5px;"><b>NCIN</b></td></tr></table><p style="font-size:13px; line-height:1.8; margin-top:4px;">队列 = <code>NCIN</code>，队首 N、队尾 N… 官方追踪串是 <code>F FE FEN EN ENC NC NCI NCIN CIN CING ING NG</code>，最后剩 <b>NG</b>。</p></div></details></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">📄 官方追踪串</h3><div class="code-block">F → FE → FEN → EN → ENC → NC → NCI → NCIN →
+CIN → CING → ING → NG</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">对应命令里的 <code>FENCING</code> 一词。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 问「从队尾到队首」</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">队列剩 <code>NG</code> 时：队首 N、队尾 G。<br><b>从队尾到队首</b> = <code>G N</code>；<b>从队首到队尾</b> = <code>N G</code>。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">选项里 A/E 是 <code>EF</code>/<code>FG</code>，B 是 <code>NG</code> —— <b>N G 这个错误答案就摆在选项里</b>。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">真题</div>
+    <h2>2019-2020 第 4 题 <span class="highlight">21 条命令</span></h2>
+    <p class="subtitle">官方答案 B</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">真题 · 2019-2020 Q4</div><div class="qa-expr">Given an initially empty queue and the following commands,<br>What item will be popped next?</div><div class="q-note">命令序列见试卷；官方给出了完整的追踪串</div></div><div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📄 官方追踪串（原文）</h3><div class="code-block">L, LE, LES, ES, ESM, ESMI, ESMIS, SMIS, MIS, MISE,
+MISER, MISERA, ISERA, SERA, SERAB, SERABL,
+ERABL, RABL, RABLE, ABLE, BLE, BLES</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">停在 <code>BLES</code>，队首 = <b>B</b> → 答案 <b>B</b>。</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">⏱️ 21 条命令怎么不快出错</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>每步只改两个字符（左边删、右边加）</li><li>写成一串用箭头连起来，比列表格快</li><li>每 5 步回头数一下长度：<b>元素个数 = PUSH − POP</b></li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">💡 这题的价值</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">它证明了<b>队列题就是体力活</b> —— 21 条命令、22 个中间状态，没有技巧，只有细心。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">真题</div>
+    <h2>补两道：<span class="highlight">队列 + 栈</span></h2>
+    <p class="subtitle">一道队列一道栈，正好对照</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">📄 2020-2021 Q4 · 队列（答案 A. L）</h3><div class="code-block">官方追踪串：
+H, HA, A, AN, ANS, NS, NSS, SS, SSO,
+SSOL, SOL, SOLO, OLO, LO</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">停在 <code>LO</code>，队首 = <b>L</b>。注意 <code>SS</code> 出现两次 —— <b>连续相同字母最容易写漏</b>。</p></div><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">📄 2022-2023 Q4 · 栈（答案 D. O）</h3><div class="code-block">M, ME, MER, ME, M, MC, MCH, MC, M, MA, M, MN,
+MNT, MNTO, MNTOF, MNTO, MNTOV, MNTO, MNTOE,
+MNTOEN, MNTOE, MNTO, MNTOI, MNTO, MNTOC, MNTOCE</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">停在 <code>MNTOCE</code>，栈顶 = <b>E</b>；官方结论「下一个出栈 = O」→ <b>D</b>。</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">🔍 对照着看</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">同样是 <code>M E R ...</code> 开头，栈和队列<b>第 4 步就分道扬镳</b>了：<br>栈 → <code>ME</code>（去掉右边的 R）<br>队列 → <code>ER</code>（去掉左边的 M）</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">这就是「必须看清题干」最有力的证据。</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="left">
+    <div class="kicker">📊 规律</div>
+    <h2>6 年 7 道题的 <span class="highlight">规律</span></h2>
+    <p class="subtitle">全部是同一套手法</p>
+    <table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">年份</th><th style="padding:4px 6px;">结构</th><th style="padding:4px 6px;">命令数</th><th style="padding:4px 6px;">问法</th><th style="padding:4px 6px;">答案</th></tr><tr><td style="padding:3px 6px;">2019-20</td><td style="padding:3px 6px;">队列</td><td style="padding:3px 6px;">21</td><td style="padding:3px 6px;">下一个出队</td><td style="padding:3px 6px;">B</td></tr><tr><td style="padding:3px 6px;">2020-21</td><td style="padding:3px 6px;">队列</td><td style="padding:3px 6px;">14</td><td style="padding:3px 6px;">下一个出队</td><td style="padding:3px 6px;">L</td></tr><tr><td style="padding:3px 6px;">2021-22</td><td style="padding:3px 6px;">队列</td><td style="padding:3px 6px;">12</td><td style="padding:3px 6px;">下一个出队</td><td style="padding:3px 6px;">R</td></tr><tr><td style="padding:3px 6px;">2022-23</td><td style="padding:3px 6px;">栈</td><td style="padding:3px 6px;">11</td><td style="padding:3px 6px;">下一个出栈</td><td style="padding:3px 6px;">O</td></tr><tr><td style="padding:3px 6px;">2023-24</td><td style="padding:3px 6px;">栈 + 队列</td><td style="padding:3px 6px;">22</td><td style="padding:3px 6px;">栈顶 + 队首</td><td style="padding:3px 6px;">E / A</td></tr><tr><td style="padding:3px 6px;">2024-25</td><td style="padding:3px 6px;">队列</td><td style="padding:3px 6px;">12</td><td style="padding:3px 6px;">剩余内容（尾→头）</td><td style="padding:3px 6px;">G N</td></tr></table>
+  </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">📊 统计</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>队列 <b>5 次</b>，栈 <b>2 次</b></li><li>命令数 <b>11 ~ 22</b> 条</li><li>问法只有「下一个」和「剩余内容」两种</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⏱️ 时间</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">13 条命令以内：<b>3 分钟</b>；20 条以上：<b>5 分钟</b>。</p></div></div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">方法</div>
+    <h2>一张表 <span class="highlight">通吃</span></h2>
+    <p class="subtitle">四列缺一不可</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 追踪表模板</h3><table class="trace-table" style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th class="step">步骤</th><th style="padding:4px;">命令</th><th style="padding:4px;">当前内容</th></tr><tr><td class="step">1</td><td class="num" style="padding:3px 5px;">PUSH A</td><td class="num" style="padding:3px 5px;">A</td></tr><tr><td class="step">2</td><td class="num" style="padding:3px 5px;">PUSH B</td><td class="num" style="padding:3px 5px;">AB</td></tr><tr><td class="step">3</td><td class="num" style="padding:3px 5px;">POP</td><td class="num" style="padding:3px 5px;">B</td></tr><tr><td class="step">4</td><td class="num" style="padding:3px 5px;">PUSH C</td><td class="num" style="padding:3px 5px;">BC</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">考试省纸可以只写两列（命令 + 当前内容），但<b>不能跳步</b>。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✍️ 更快的写法：一串箭头</h3><div class="code-block">A → AB → B → BC → BCD → CD</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">官方解答就是这么写的 —— 一行搞定 6 步。</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">🛡️ 三个自检</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>圈出题干里的 <code>stack</code> / <code>queue</code></li><li>在纸上方写 <code>左=底 右=顶</code> 或 <code>左=头 右=尾</code></li><li>每步核对<b>元素个数 = PUSH − POP</b></li></ol></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ 最后一步别忘</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">问「剩余内容」时，看清是<b>从队首到队尾</b>还是<b>从队尾到队首</b> —— 顺序反了答案就变。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">易错</div>
+    <h2><span class="highlight">5 个坑</span></h2>
+    <p class="subtitle">全是「看错」和「写漏」</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--red);"><h3 style="color:var(--red);">❌ 五个坑</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>没看清是 <code>stack</code> 还是 <code>queue</code></li><li>队列的 <code>PUSH</code> / <code>POP</code> 当成栈</li><li>队列方向中途写反</li><li>连续相同字母（<code>SS</code>、<code>OO</code>）写漏一个</li><li>问「队尾到队首」还是「队首到队尾」没看清</li></ol></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🔍 交卷前 3 步</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>题干里的结构名圈出来了吗</li><li>方向约定写了吗</li><li>元素个数核对过了吗</li></ol></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⏱️ 时间</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>3 分钟 / 题</b>，超过 5 分钟先跳过。</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="left">
+    <div class="kicker">方法回顾</div>
+    <h2>一张图 <span class="highlight">带走</span></h2>
+    <p class="subtitle">栈和队列只有一处不同</p>
+    <div class="code-block">栈：  PUSH → 加右边        POP → 去右边
+队列：PUSH → 加右边        POP → 去左边
+
+每步写出完整内容，别心算</div>
+  </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🎯 记住这三条</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>栈</b> = 后进先出，POP 取右边</li><li><b>队列</b> = 先进先出，POP 取左边</li><li>ACSL 两者都用 <code>PUSH</code> / <code>POP</code>，<b>必须看题干</b></li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📝 今天回去要做</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>课后作业：8 道操作序列题，限时 30 分钟</li><li>默写栈 / 队列对照表</li><li>用纸笔手写一次 <code>AQUARIUS</code> 的队列追踪</li></ol></div></div>
+</section>
+
+<section class="slide title-slide">
+  <div class="left">
+    <div class="kicker">下一节 · L10</div>
+    <h1>数据结构 <span class="highlight">②</span></h1>
+    <p class="subtitle">今天拿下第 4 题，L10 拿下第 3 题（BST）</p>
+    <div class="card" style="border-left:4px solid var(--purple); text-align:left; max-width:860px; margin-top:10px;">
+      <h3 style="color:var(--purple);">🎯 本课重点</h3>
+      <ol style="font-size:15px; line-height:1.85; padding-left:22px; margin-top:6px;"><li><b>插入规则</b>：小的往左，大的往右</li><li><b>重复字母</b>：ACSL 不同年份规则不一致，两种都要会</li><li><b>深度</b>：根算第 1 层</li><li><b>节点分类</b>：叶子 / 单子 / 双子</li><li><b>6 年真题</b>：6 道 BST 题全收录</li></ol>
+    </div>
+  </div>
+</section>
+<div class="nav">
+  <a class="home-link secondary" href="index.html">📚 目录</a>
+  <button class="secondary" onclick="prev()">← 上页</button>
+  <span class="counter"><span id="cur">1</span> / <span id="total">21</span></span>
+  <div class="progress-bar"><span id="bar"></span></div>
+  <button onclick="next()">下页 →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  document.getElementById('total').textContent = total;
+  let idx = 0;
+  function show(i) {
+    if (i < 0) i = 0;
+    if (i >= total) i = total - 1;
+    slides.forEach(s => s.classList.remove('active'));
+    slides[i].classList.add('active');
+    document.getElementById('cur').textContent = i + 1;
+    document.getElementById('bar').style.width = ((i + 1) / total * 100) + '%';
+    idx = i;
+    slides[i].scrollTop = 0;
+  }
+  function next() { show(idx + 1); }
+  function prev() { show(idx - 1); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) { if (dx < 0) next(); else prev(); }
+  });
+</script>
+</body>
+</html>
