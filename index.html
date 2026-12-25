@@ -2287,11 +2287,14 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
             <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
               <b>答案：D（B + C + AB）</b>
               <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">A(B + C) + ~AB + ~BC
-= AB + AC + ~AB + ~BC      ← 分配律展开
-= (AB + ~AB) + (AC + ~BC)  ← 分组
-= B + C                    ← 吸收律两次</code>
+= AB + AC + ~AB + ~BC        ← 分配律展开
+= (AB + ~AB) + (AC + ~BC)    ← 分组
+= B + AC + ~BC               ← 吸收律：AB + ~AB = B
+= B + ~BC + AC               ← 交换律，把 B 和 ~BC 放一起
+= (B + C) + AC               ← 消去律：B + ~BC = B + C
+= B + C                      ← 吸收律：C + AC = C</code>
               <p style="margin-top:6px;">官方答案保留了一项 <code>AB</code>，写成 <b>B + C + AB</b>。→ 选 <b>D</b>。</p>
-              <p style="color:var(--muted); font-size:13px; margin-top:6px;">💡 <b>AB 是冗余项</b>：<code>AB</code> 成立的情况已经被 <code>B</code> 覆盖，所以 <b>最简形式是 B + C</b>（C 选项）。两者<b>等价</b>，但考场要按选项选 D —— 判断题时能说出「AB 可被 B 吸收」才算懂。</p>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">💡 <b>AB 是冗余项</b>：<code>AB</code> 成立的情况已经被 <code>B</code> 覆盖，所以 <b>最简形式是 B + C</b>（C 选项）。两者<b>等价</b>，但考场要按选项选 D —— 讲题时能说出「AB 可被 B 吸收」才算懂。</p>
             </div></details>
           </li>
         </ol>
@@ -4353,7 +4356,7 @@ print(total)</code>
         </div>
         <div class="fc-face fc-back">
           <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C04</div>
-          <div class="fc-q" style="color:#047857;">1 → 全部（4 / 8）<br>0 → 0　A → 一半（2 / 4）<br>AB → 1　A+B → 3</div>
+          <div class="fc-q" style="color:#047857;">1 → 全部（4 / 8）<br>0 → 0　A → 一半（2 / 4）<br>AB → 1 / 2　A+B → 3 / 6</div>
           <div class="fc-explain">
             <b>秒算表</b>（2 变量 / 3 变量）<br>· <code>1</code> → 4 / 8　　<code>0</code> → 0 / 0<br>· <code>A</code> → 2 / 4　　<code>Ā</code> → 2 / 4<br>· <code>AB</code> → 1 / 2　　<code>A+B</code> → 3 / 6<br>· <code>A+B+C</code> → — / 7<br>· ⚠️ <code>A</code> 有 2 个：(1,0) 和 (1,1) —— B 取什么都行
             <div class="fc-scroll-hint"></div>
@@ -4425,7 +4428,7 @@ print(total)</code>
         </div>
         <div class="fc-face fc-back">
           <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C08</div>
-          <div class="fc-q" style="color:#047857;">计数 3 分钟<br>化简 2 分钟<br>超 3 分钟先跳过</div>
+          <div class="fc-q" style="color:#047857;">计数 3 分钟　化简 2 分钟<br>化简走了 6 步还没完<br>→ 一定走错路，退回换方向</div>
           <div class="fc-explain">
             <b>时间标准</b><br>· 真值表 4 行 <b>1 分钟</b>，8 行 <b>2 分钟</b><br>· 计数题 <b>3 分钟</b>出答案；化简题 <b>2 分钟</b>出结果<br>· 化简走了 6 步以上还没完 → 一定走错路，退回上一步换方向<br>· 验证：剩 5 分钟以上用真值表全验，只剩 1 分钟代 2 组值
             <div class="fc-scroll-hint"></div>
