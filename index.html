@@ -703,29 +703,28 @@ code.inline {
         </div>
       </a>
 
-      <!-- L7 · 布尔代数 ① -->
+      <!-- L7 · 布尔代数（L7 + L8 合并版） -->
       <a class="lesson-card" href="L7.html">
         <div class="lesson-num">L7</div>
-        <h3>布尔代数 ① 运算 + 真值表</h3>
-        <p>第三轮主题 1 · AND/OR/NOT · 优先级 · 有序对计数 · 6 年真题</p>
+        <h3>布尔代数 运算 + 真值表 + 化简</h3>
+        <p>第三轮主题 1 · AND/OR/NOT · 有序对计数 · 10 条定律 · 7 道已验算真题</p>
         <div class="lesson-meta">
-          <span class="meta-chip purple">12.20</span>
+          <span class="meta-chip gray">L7 + L8 合并</span>
           <span class="meta-chip amber">第三轮</span>
           <span class="meta-chip green">已开放 · 24 页</span>
         </div>
       </a>
 
-      <!-- L8 · 布尔代数 ② -->
-      <a class="lesson-card" href="L8.html">
+      <!-- L8 · 已并入 L7（文件保留，卡片下线） -->
+      <div class="lesson-card disabled">
         <div class="lesson-num">L8</div>
         <h3>布尔代数 ② 化简工具箱</h3>
-        <p>第三轮主题 1 · 分配/吸收/消去律 · 德摩根 · 6 年化简真题</p>
+        <p>已并入 L7 · 化简内容全部整合进 L7（24 页），本卡不再单独开放</p>
         <div class="lesson-meta">
-          <span class="meta-chip purple">12.27</span>
           <span class="meta-chip amber">第三轮</span>
-          <span class="meta-chip green">已开放 · 23 页</span>
+          <span class="meta-chip gray">已并入 L7</span>
         </div>
-      </a>
+      </div>
 
       <!-- L9 · 数据结构 ① -->
       <a class="lesson-card" href="L9.html">
@@ -2261,6 +2260,139 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
       </div>
     </details>
 
+    <!-- ===== L7 · 布尔代数 作业（L7 + L8 合并版） ===== -->
+    <details class="hw-flip">
+      <summary>L7 · 布尔代数（2 道真题 + 8 道自编 · 真值表 / 计数 / 化简 / 德摩根）</summary>
+      <div class="hw-body">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          <b>覆盖范围</b>：三运算与真值表 / 有序对计数 / 化简定律 / 德摩根<br>
+          <b>限时</b>：30 分钟 ｜ <b>说明</b>：全部手算；Part B 是计算题，<b>不设选项，直接填空</b>
+        </p>
+
+        <h4 style="color:var(--purple-deep);">📘 Part A · 历年真题（2 题 · 保留原选项）</h4>
+        <ol class="hw-quiz">
+          <li>
+            <p class="hw-q">A1. 2022-2023 第 2 题 · 化简<br><code style="font-size:13px; line-height:1.7; display:block; white-space:pre;">(AB)(<span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span>)</code><br>选项：A. 0　B. A　C. B　D. AB　E. A + B</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：A（化简成 0）</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">(AB)(~A + ~B)
+= AB~A + AB~B        ← 分配律
+= 0 + 0              ← A·~A = 0，B·~B = 0
+= 0</code>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">⚠️ 化简成 0 是正常答案：<code>AB</code> 要求 A、B 都为 1，<code>Ā + B̄</code> 要求至少一个为 0，两个要求互相矛盾。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">A2. 2021-2022 第 2 题 · 化简<br><code style="font-size:13px; line-height:1.7; display:block; white-space:pre;">A(B + C) + <span style="text-decoration:overline;">A</span>B + <span style="text-decoration:overline;">B</span>C</code><br>选项：A. A + B + C　B. AB + AC　C. B + C　D. B + C + AB　E. ABC</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：D（B + C + AB）</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">A(B + C) + ~AB + ~BC
+= AB + AC + ~AB + ~BC      ← 分配律展开
+= (AB + ~AB) + (AC + ~BC)  ← 分组
+= B + C                    ← 吸收律两次</code>
+              <p style="margin-top:6px;">官方答案保留了一项 <code>AB</code>，写成 <b>B + C + AB</b>。→ 选 <b>D</b>。</p>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">💡 <b>AB 是冗余项</b>：<code>AB</code> 成立的情况已经被 <code>B</code> 覆盖，所以 <b>最简形式是 B + C</b>（C 选项）。两者<b>等价</b>，但考场要按选项选 D —— 判断题时能说出「AB 可被 B 吸收」才算懂。</p>
+            </div></details>
+          </li>
+        </ol>
+
+        <h4 style="color:var(--purple-deep);">✍️ Part B · 自编填空（8 题 · 不设选项，直接写答案）</h4>
+        <ol class="hw-quiz">
+          <li>
+            <p class="hw-q">B1. 真值表 · 2 个变量<br>写出 <code>F = (A + B) · <span style="text-decoration:overline;">A</span></code> 的真值表 F 列，按 (A,B) = (0,0) (0,1) (1,0) (1,1) 的顺序写 4 个值：______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：0　1　0　0</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">A B | A+B | ~A | F=(A+B)·~A
+0 0 |  0  |  1 | 0
+0 1 |  1  |  1 | 1
+1 0 |  1  |  0 | 0
+1 1 |  1  |  0 | 0</code>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">💡 化简更快：<code>(A+B)·Ā = AĀ + BĀ = 0 + ĀB = ĀB</code>，只有 A=0、B=1 为真。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B2. 真值表 · 3 个变量（8 行）<br>写出 <code>F = AB + C</code> 的真值表 F 列，按 (A,B,C) = (0,0,0) 到 (1,1,1) 的顺序写 8 个值：______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：0　1　0　1　0　1　1　1</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">A B C | AB | F=AB+C
+0 0 0 |  0 | 0
+0 0 1 |  0 | 1
+0 1 0 |  0 | 0
+0 1 1 |  0 | 1
+1 0 0 |  0 | 0
+1 0 1 |  0 | 1
+1 1 0 |  1 | 1
+1 1 1 |  1 | 1</code>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">💡 只有第 7 行是「AB 单独起作用」；其余为 1 的行都是 C=1。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B3. 计数 · 2 个变量<br>How many ordered pairs make <code>AB + <span style="text-decoration:overline;">A</span>B</code> TRUE?　______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：2</b>
+              <p><code>AB + ĀB = B(A + Ā) = B · 1 = B</code> → 化简成 <code>B</code>，2 个有序对：(0,1) 和 (1,1)。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B4. 计数 · 3 个变量<br>How many ordered triples make <code>A + BC</code> TRUE?　______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：5</b>
+              <p>A=1 的 4 行全部为真；A=0 时只有 BC=1 那 1 行（0,1,1）为真。合计 <b>4 + 1 = 5</b>。</p>
+              <p style="color:var(--muted); font-size:13px;">💡 秒算表没有「A+BC」这一格 —— 3 个变量时拆开数最稳，或查 <code>A+B</code> = 6 这类基础格再补。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B5. 化简<br><code>A + <span style="text-decoration:overline;">A</span>B</code> = ______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：A + B</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">A + ~AB = (A + ~A)(A + B)
+        = 1 · (A + B)
+        = A + B</code>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">⚠️ 这是<b>消去律</b>，不是吸收律 —— B 要留下来。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B6. 化简<br><code>AB + A<span style="text-decoration:overline;">B</span></code> = ______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：A</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">AB + A~B = A(B + ~B)
+         = A · 1
+         = A</code>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B7. 化简<br><code>AB + <span style="text-decoration:overline;">A</span>B + A<span style="text-decoration:overline;">B</span></code> = ______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：A + B</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">AB + ~AB + A~B
+= B(A + ~A) + A~B      ← 前两项提公因式 B
+= B + A~B              ← A + ~A = 1
+= B + A                ← 消去律：B + ~BA = B + A</code>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">💡 也可直接查真值表：只有 (0,0) 为假 → 3 个为真 → 对应 <code>A+B</code>。</p>
+            </div></details>
+          </li>
+          <li>
+            <p class="hw-q">B8. 德摩根<br><code>NOT(<span style="text-decoration:overline;">A</span> + BC)</code> = ______</p>
+            <details class="hw-ans"><summary>展开答案 · Show Answer</summary><div class="hw-ans-body">
+              <b>答案：A(<span style="text-decoration:overline;">B</span> + <span style="text-decoration:overline;">C</span>)</b>
+              <code style="font-size:13px; line-height:1.7; display:block; white-space:pre; margin-top:6px;">NOT(~A + BC)
+= NOT(~A) · NOT(BC)      ← 断开，+ 变 ·
+= A · (~B + ~C)          ← 双重否定消掉 + 再用一次德摩根
+= A(~B + ~C)</code>
+              <p style="color:var(--muted); font-size:13px; margin-top:6px;">⚠️ 要断两层：外层 <code>+</code> 先变 <code>·</code>，里层 <code>BC</code> 再断成 <code>B̄ + C̄</code>。</p>
+            </div></details>
+          </li>
+        </ol>
+
+        <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
+        <p style="font-size:13px; color:var(--muted);">
+          📊 <b>做完对答案</b>：10 题限时 30 分钟。错 1 道 → 把对应方法的那页 PPT 重看一遍；错 ≥ 2 道 → 下节课前找老师面批。<br>
+          🎯 <b>目标</b>：Part A 两道真题 4 分钟内写完；Part B 八道全对，且能说出每步用了哪条定律。<br>
+          💡 <b>做题工具</b>：<b>必须手算</b>，不许用代码跑 —— 真值表题按 00 → 01 → 10 → 11 的顺序填，别乱跳。
+        </p>
+      </div>
+    </details>
+
     <hr style="border:none; border-top:2px solid var(--line); margin:32px 0 8px;">
 
     <h2 class="section-title">⚡ 日常练习 · 计算题速练</h2>
@@ -3284,16 +3416,17 @@ print(total)</code>
   <!-- ===== Tab 3: 记忆卡片 ===== -->
   <div class="tab-content" id="tab-flashcards">
     <h2 class="section-title">📇 记忆卡片</h2>
-    <p class="section-sub">正面题目、反面答案 · 点击卡片可翻转 · L1-L6 已开放</p>
+    <p class="section-sub">正面题目、反面答案 · 点击卡片可翻转 · L1-L7 已开放</p>
 
     <div class="fc-tabs">
-      <button class="fc-tab active" data-filter="all">全部 <span class="count">40</span></button>
+      <button class="fc-tab active" data-filter="all">全部 <span class="count">48</span></button>
       <button class="fc-tab" data-filter="L1">L1 进制 <span class="count">6</span></button>
       <button class="fc-tab" data-filter="L2">L2 递归 <span class="count">5</span></button>
       <button class="fc-tab" data-filter="L3">L3 追踪 <span class="count">5</span></button>
       <button class="fc-tab" data-filter="L4">L4 表达式 <span class="count">8</span></button>
       <button class="fc-tab" data-filter="L5">L5 位运算 <span class="count">8</span></button>
       <button class="fc-tab" data-filter="L6">L6 循环追踪 <span class="count">8</span></button>
+      <button class="fc-tab" data-filter="L7">L7 布尔代数 <span class="count">8</span></button>
     </div>
 
     <div class="flashcard-grid">
@@ -4154,6 +4287,149 @@ print(total)</code>
             <b>考点频次</b>（2015-2025 · 9 年 9 道题）<br>· <b>FOR 循环</b> 7/9 ｜ <b>整除判断</b> 6/9 ｜ <b>IF 分支</b> 5/9<br>· 嵌套循环 2/9 ｜ WHILE 2/9（但每次都是坑）｜ STEP 步长 3/9<br>· 循环体改写自身 3/9 ｜ 输出两个数/多选 2/9 ｜ 浮点数 1/9<br>· 💡 <b>结论</b>：FOR + 整除练熟，这题至少拿一半分
           <div class="fc-scroll-hint"></div>
         </div>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C01 · 概念</div>
+          <div class="fc-q">AND / OR / NOT 三个运算的真值表各是什么？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C01</div>
+          <div class="fc-q" style="color:#047857;">AND：只有 1·1 = 1<br>OR：只有 0+0 = 0<br>NOT：0 和 1 互换</div>
+          <div class="fc-explain">
+            <b>三个运算</b>（2 变量共 4 行）<br>· <b>AND</b>（<code>AB</code> 或 <code>A·B</code>）：两个都为 1 才得 1，4 行里只有 <b>1 行</b><br>· <b>OR</b>（<code>A+B</code>）：有一个 1 就得 1，4 行里只有 <b>1 行为 0</b><br>· <b>NOT</b>（<code>Ā</code> 上划线）：取反，0 → 1、1 → 0<br>· ⚠️ <code>1 + 1 = 1</code>，布尔代数里没有 2
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C02 · 概念</div>
+          <div class="fc-q">布尔运算的优先级顺序是什么？没有括号时先算谁？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C02</div>
+          <div class="fc-q" style="color:#047857;">括号 &gt; NOT &gt; AND &gt; OR</div>
+          <div class="fc-explain">
+            <b>优先级</b><br>· ① 括号 ② NOT ③ AND ④ OR，同级从左往右<br>· <code>A + BC</code> = <code>A + (BC)</code>，<b>不是</b> <code>(A+B)C</code><br>· <code>ĀB</code> = <code>(Ā)(B)</code>，NOT 只盖住紧挨的那个变量<br>· 🛡 动作：看到没括号的式子，先在心里<b>补满括号</b>
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C03 · 陷阱</div>
+          <div class="fc-q"><code>A + 1</code> 和 <code>A · 0</code> 分别等于什么？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C03</div>
+          <div class="fc-q" style="color:#047857;"><code>A + 1 = 1</code><br><code>A · 0 = 0</code></div>
+          <div class="fc-explain">
+            <b>恒等律的两个极端</b><br>· OR 有一个 1 就是 1 → <code>A + 1 = 1</code>，1 会把整个式子吃掉<br>· AND 有一个 0 就是 0 → <code>A · 0 = 0</code><br>· 拿不准就代值：A=0 → 1；A=1 → 1，恒为 1 ✓<br>· ⚠️ 写成 <code>A</code> 是最常见的丢分点
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C04 · 方法</div>
+          <div class="fc-q">计数题化简完，怎么一眼数出有几个有序对？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C04</div>
+          <div class="fc-q" style="color:#047857;">1 → 全部（4 / 8）<br>0 → 0　A → 一半（2 / 4）<br>AB → 1　A+B → 3</div>
+          <div class="fc-explain">
+            <b>秒算表</b>（2 变量 / 3 变量）<br>· <code>1</code> → 4 / 8　　<code>0</code> → 0 / 0<br>· <code>A</code> → 2 / 4　　<code>Ā</code> → 2 / 4<br>· <code>AB</code> → 1 / 2　　<code>A+B</code> → 3 / 6<br>· <code>A+B+C</code> → — / 7<br>· ⚠️ <code>A</code> 有 2 个：(1,0) 和 (1,1) —— B 取什么都行
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C05 · 方法</div>
+          <div class="fc-q">分配律有哪三种形式？哪一种是布尔代数独有的？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C05</div>
+          <div class="fc-q" style="color:#047857;">正向：A(B+C) = AB+AC<br>反向：AB+AC = A(B+C)<br>独有：A+BC = (A+B)(A+C)</div>
+          <div class="fc-explain">
+            <b>分配律</b><br>· 正向展开、反向提公因式，两条和普通代数一样<br>· <b>布尔独有</b>：<code>A + BC = (A+B)(A+C)</code>（普通代数不成立）<br>· 记不住第三条就代两组值验：A=0,B=1,C=0 → 两边都是 0 ✓<br>· ⭐ 真题里最常用的是<b>反向提公因式</b>
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C06 · 陷阱</div>
+          <div class="fc-q">吸收律和消去律长得像，怎么一眼分清？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C06</div>
+          <div class="fc-q" style="color:#047857;"><code>A + AB = A</code>（吸收，B 没了）<br><code>A + ĀB = A + B</code>（消去，B 留下）</div>
+          <div class="fc-explain">
+            <b>看横线在哪一项上</b><br>· <code>A + AB</code>：B 那一项没有反形 → <b>吸收</b>，整个 <code>AB</code> 多余<br>· <code>A + ĀB</code>：B 那一项带 <code>Ā</code> → <b>消去</b>，结果 <code>A + B</code><br>· 消去律真题出现率极高（2023-24 Q1、2024-25 Q2 都用到）<br>· ⚠️ 写成 <code>A + ĀB = A</code> 就错了，B 必须留下
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C07 · 方法</div>
+          <div class="fc-q">德摩根定律的口诀是什么？长横线盖住一整组时怎么断？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C07</div>
+          <div class="fc-q" style="color:#047857;">横线断开，符号翻转<br>每个变量都戴帽</div>
+          <div class="fc-explain">
+            <b>德摩根</b><br>· <code>NOT(AB) = Ā + B̄</code>（· 变 +）<br>· <code>NOT(A+B) = Ā · B̄</code>（+ 变 ·）<br>· 盖住 3 个就断 3 段：<code>NOT(ABC) = Ā+B̄+C̄</code><br>· 套两层从<b>最外层</b>开始剥，帽子重复两次用对合律消掉<br>· ⚠️ 断线忘了翻符号、或只给第一个变量戴帽，是最典型的错
+            <div class="fc-scroll-hint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-lesson="L7" onclick="this.classList.toggle('flipped')">
+      <span class="fc-flip-hint">点击翻面 ↻</span>
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-tag">L7-C08 · 方法</div>
+          <div class="fc-q">计数题和化简题的时间标准分别是多少？超时怎么办？</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" style="background:rgba(22,163,74,.12); color:#047857;">答案 · L7-C08</div>
+          <div class="fc-q" style="color:#047857;">计数 3 分钟<br>化简 2 分钟<br>超 3 分钟先跳过</div>
+          <div class="fc-explain">
+            <b>时间标准</b><br>· 真值表 4 行 <b>1 分钟</b>，8 行 <b>2 分钟</b><br>· 计数题 <b>3 分钟</b>出答案；化简题 <b>2 分钟</b>出结果<br>· 化简走了 6 步以上还没完 → 一定走错路，退回上一步换方向<br>· 验证：剩 5 分钟以上用真值表全验，只剩 1 分钟代 2 组值
+            <div class="fc-scroll-hint"></div>
+          </div>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L7 · 布尔代数 ① 运算 + 真值表 + 有序对计数 | ACSL Junior 备赛</title>
+<title>L7 · 布尔代数 运算 + 真值表 + 化简 | ACSL Junior 备赛</title>
 <style>
 :root {
   --bg: #faf7f2;
@@ -650,11 +650,11 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
   <div class="left">
     <div class="kicker">L7 · 第三轮知识点（一）</div>
     <h1>布尔<span class="highlight">代数</span></h1>
-    <p class="subtitle">ACSL Junior Contest 3 · Boolean Algebra · 运算 / 真值表 / 有序对计数</p>
+    <p class="subtitle">ACSL Junior Contest 3 · Boolean Algebra · 运算 / 真值表 / 化简 / 有序对计数</p>
     <div class="card" style="border-left:4px solid var(--purple); text-align:left; max-width:860px; margin-top:10px;">
       <h3 style="color:var(--purple);">🎯 本课重点</h3>
-      <ol style="font-size:15px; line-height:1.85; padding-left:22px; margin-top:6px;"><li><b>AND / OR / NOT</b> 三个运算 —— 真值表就是一切</li><li><b>优先级</b>：NOT 最高，括号永远最高</li><li><b>有序对计数</b>：第三轮第 1 题的固定题型</li><li><b>巧算</b>：先化简再数，比硬枚举快 3 倍</li><li><b>6 年真题</b>：布尔代数 12 道全部收录</li></ol>
-    </div><p style="font-size:14px; color:var(--muted); margin-top:14px;">本课只讲「运算 + 数有序对」，化简留到 L8</p>
+      <ol style="font-size:15px; line-height:1.85; padding-left:22px; margin-top:6px;"><li><b>AND / OR / NOT</b> 三个运算 —— 真值表就是一切</li><li><b>有序对计数</b>：第三轮第 1 题的固定题型</li><li><b>化简工具箱</b>：分配 / 吸收 / 消去 / 互补 / 德摩根</li><li><b>10 条定律 + 6 步流程</b>：化简题 2 分钟内出结果</li><li><b>7 道已验算真题</b>：5 道例题 + 2 道作业</li></ol>
+    </div><p style="font-size:14px; color:var(--muted); margin-top:14px;">L7 + L8 合并为一节课 —— 运算、计数、化简一次讲完</p>
   </div>
 </section>
 
@@ -663,71 +663,29 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
     <div class="kicker">第三轮地图</div>
     <h2>Contest 3 考 <span class="highlight">3 个主题</span></h2>
     <p class="subtitle">三个主题各占 2 分，没有主次之分</p>
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🗺️ 第三轮的 6 分怎么分</h3><table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">#</th><th style="padding:4px 6px;">主题</th><th style="padding:4px 6px;">考什么</th><th style="padding:4px 6px;">课次</th><th style="padding:4px 6px;">题号</th></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>布尔代数</b></td><td style="padding:3px 6px;">化简 + 有序对计数</td><td style="padding:3px 6px;"><b>L7 / L8（今天）</b></td><td style="padding:3px 6px;">第 1、2 题</td></tr><tr><td style="padding:3px 6px;">2</td><td style="padding:3px 6px;">数据结构</td><td style="padding:3px 6px;">BST + 栈队列追踪</td><td style="padding:3px 6px;">L9 / L10</td><td style="padding:3px 6px;">第 3、4 题</td></tr><tr><td style="padding:3px 6px;">3</td><td style="padding:3px 6px;">数组追踪</td><td style="padding:3px 6px;">二维数组改写统计</td><td style="padding:3px 6px;">L11</td><td style="padding:3px 6px;">第 5、6 题</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">放弃任何一个主题，最多只能拿 4/6 —— 没有能省的地方。</p></div>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🗺️ 第三轮的 6 分怎么分</h3><table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">#</th><th style="padding:4px 6px;">主题</th><th style="padding:4px 6px;">考什么</th><th style="padding:4px 6px;">课次</th><th style="padding:4px 6px;">题号</th></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>布尔代数</b></td><td style="padding:3px 6px;">化简 + 有序对计数</td><td style="padding:3px 6px;"><b>L7（今天）</b></td><td style="padding:3px 6px;">第 1、2 题</td></tr><tr><td style="padding:3px 6px;">2</td><td style="padding:3px 6px;">数据结构</td><td style="padding:3px 6px;">BST + 栈队列追踪</td><td style="padding:3px 6px;">L9 / L10</td><td style="padding:3px 6px;">第 3、4 题</td></tr><tr><td style="padding:3px 6px;">3</td><td style="padding:3px 6px;">数组追踪</td><td style="padding:3px 6px;">二维数组改写统计</td><td style="padding:3px 6px;">L11</td><td style="padding:3px 6px;">第 5、6 题</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">放弃任何一个主题，最多只能拿 4/6 —— 没有能省的地方。</p></div>
   </div>
-  <div class="right"><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 2024-2025 起的变化</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">短答题从 <b>5 题</b> 扩到 <b>6 题</b>，多出来的第 6 题是<b>数组追踪</b>。所以数组追踪变成了 <b>2 分</b>，和布尔代数、数据结构平起平坐。</p></div><div class="practice"><div class="label">今天的目标</div><p style="font-size:14px; line-height:1.8; margin-top:4px;">把第 1 题（有序对计数）变成<b>3 分钟内必得分</b>。第 2 题（化简）L8 再打。</p></div></div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 2024-2025 起的变化</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">短答题从 <b>5 题</b> 扩到 <b>6 题</b>，多出来的第 6 题是<b>数组追踪</b>。所以数组追踪变成了 <b>2 分</b>，和布尔代数、数据结构平起平坐。</p></div><div class="practice"><div class="label">今天的目标</div><p style="font-size:14px; line-height:1.8; margin-top:4px;">第 1 题（有序对计数）<b>3 分钟内必得分</b>；第 2 题（化简）<b>2 分钟内出结果</b>。两题合计 2 分，本课一次拿满。</p></div></div>
 </section>
 
 <section class="slide">
   <div class="left">
     <div class="kicker">题型全景</div>
-    <h2>6 年真题 <span class="highlight">只出两种题</span></h2>
+    <h2>6 年真题 <span class="highlight">Q1 计数 · Q2 化简</span></h2>
     <p class="subtitle">先看全貌，再逐个击破</p>
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🧩 题型 A · 有序对计数</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">英文原题：<code>How many ordered pairs make the following Boolean expression TRUE?</code></p><p style="font-size:14px; line-height:1.8; margin-top:4px;">选项固定是 <b>A. 0　B. 1　C. 2　D. 3　E. 4</b>（2 个变量）；3 个变量时是 <b>0 ~ 8</b>。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">这是本课的重点 —— 也是第三轮第 1 题最常见的形态。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🧩 题型 B · 化简</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">英文原题：<code>Simplify the following Boolean expression:</code></p><p style="font-size:14px; line-height:1.8; margin-top:4px;">5 个选项是 5 个不同的表达式，只有 1 个与原式<b>等价且最简</b>。</p></div>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🧩 题型 A · 有序对计数</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">英文原题：<code>How many ordered pairs make the following Boolean expression TRUE?</code></p><p style="font-size:14px; line-height:1.8; margin-top:4px;">选项固定是 <b>A. 0　B. 1　C. 2　D. 3　E. 4</b>（2 个变量）；3 个变量时是 <b>0 ~ 8</b>。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🧩 题型 B · 化简</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">英文原题：<code>Simplify the following Boolean expression:</code></p><p style="font-size:14px; line-height:1.8; margin-top:4px;">5 个选项是 5 个不同的表达式，只有 1 个与原式<b>等价且最简</b>。</p></div>
   </div>
-  <div class="right"><div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🔗 两种题是同一件事的两面</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>计数题</b>的最快解法 = 先化简，化简成 <code>A</code> / <code>1</code> / <code>AB</code> 后直接数</li><li><b>化简题</b>的正确性验证 = 枚举真值表，两边逐行对照</li><li>所以只要把「化简」练透，两种题一起拿下</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📅 6 年的题型分布</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">年份</th><th style="padding:4px 6px;">Q1</th><th style="padding:4px 6px;">Q2</th></tr><tr><td style="padding:3px 6px;">2019-20</td><td style="padding:3px 6px;">化简</td><td style="padding:3px 6px;">有序三元组为 FALSE</td></tr><tr><td style="padding:3px 6px;">2020-21</td><td style="padding:3px 6px;">化简</td><td style="padding:3px 6px;">有序对 → 2 个</td></tr><tr><td style="padding:3px 6px;">2021-22</td><td style="padding:3px 6px;"><b>有序对</b> → (0,0)</td><td style="padding:3px 6px;">化简</td></tr><tr><td style="padding:3px 6px;">2022-23</td><td style="padding:3px 6px;">化简</td><td style="padding:3px 6px;">化简（结果 0）</td></tr><tr><td style="padding:3px 6px;">2023-24</td><td style="padding:3px 6px;"><b>有序对</b> → 3 个</td><td style="padding:3px 6px;">化简</td></tr><tr><td style="padding:3px 6px;">2024-25</td><td style="padding:3px 6px;"><b>有序对</b> → 4 个</td><td style="padding:3px 6px;">化简</td></tr></table></div></div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">基础运算 1 / 3</div>
-    <h2><span class="highlight">AND</span>（与）· 两个都是 1 才得 1</h2>
-    <p class="subtitle">写法和真值表都要背下来</p>
-  </div>
-  <div class="left">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 真值表</h3><table style="font-size:14px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">A · B</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr class="hit"><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>1</b></td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">只有最后一行是 1 —— 这就是「与」的全部含义。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✍️ 三种写法完全等价</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>AB</code>　=　<code>A · B</code>　=　<code>A AND B</code></p><p style="font-size:14px; line-height:1.8; margin-top:4px;">ACSL 最爱写 <b><code>AB</code></b> —— <b>省略乘号</b>，两个字母贴在一起就是 AND。</p></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">🍽️ 生活类比</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">门禁要「刷卡 <b>AND</b> 刷脸」两样都过才开门 —— 少一样都进不去。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ 最容易错的一点</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>AB</code> 不是两位数「A 乘 B 得 AB」，是 <code>A AND B</code>。<br>看到 <code>AB</code> 就读成「A 与 B」。</p></div>
-  </div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">基础运算 2 / 3</div>
-    <h2><span class="highlight">OR</span>（或）· 有一个 1 就得 1</h2>
-    <p class="subtitle">最容易错的是把 + 当成加法</p>
-  </div>
-  <div class="left">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 真值表</h3><table style="font-size:14px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">A + B</th></tr><tr class="hl"><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>0</b></td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">只有第一行是 0 —— 「或」非常宽松。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✍️ 写法</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A + B</code>　=　<code>A OR B</code></p></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">🍽️ 生活类比</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">门禁「刷卡 <b>OR</b> 刷脸」—— 任意一样通过就能进。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ + 不是加法</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>1 + 1 = 1</code>，不是 2。布尔代数里<b>没有 2</b>，只有 0 和 1。<br><br>另外：<code>A + A = A</code>（不是 2A）、<code>A + 0 = A</code>、<code>A + 1 = 1</code>。</p></div>
-  </div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">基础运算 3 / 3</div>
-    <h2><span class="highlight">NOT</span>（非）· 取反</h2>
-    <p class="subtitle">ACSL 用上划线，这条横线会跟着你走到第四轮</p>
-  </div>
-  <div class="left">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 真值表</h3><table style="font-size:14px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">NOT A</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>1</b></td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>0</b></td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">两行，互换而已。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✍️ 三种写法</h3><table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">写法</th><th style="padding:4px 6px;">样子</th><th style="padding:4px 6px;">说明</th></tr><tr><td style="padding:3px 6px;">上划线</td><td style="padding:3px 6px;"><b><span style="text-decoration:overline;">A</span></b></td><td style="padding:3px 6px;">ACSL 官方用这个</td></tr><tr><td style="padding:3px 6px;">波浪线</td><td style="padding:3px 6px;"><code>~A</code></td><td style="padding:3px 6px;">部分教材和代码里用</td></tr><tr><td style="padding:3px 6px;">英文</td><td style="padding:3px 6px;"><code>NOT A</code></td><td style="padding:3px 6px;">题面里会说</td></tr></table></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">🔁 双重否定</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">NOT NOT A = A，写成 <span style="text-decoration:overline;">A</span> 再套一道横线就回到 <code>A</code>。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⭐ 两条救命的定律</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A · <span style="text-decoration:overline;">A</span> = 0</code>　——　一个变量和它的反，不可能同时为真<br><code>A + <span style="text-decoration:overline;">A</span> = 1</code>　——　一个变量和它的反，必有一个为真</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">L8 的化简全靠这两条。</p></div>
-  </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">📅 6 年的题型分布</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">年份</th><th style="padding:4px 6px;">Q1</th><th style="padding:4px 6px;">Q2</th></tr><tr><td style="padding:3px 6px;">2019-20</td><td style="padding:3px 6px;">化简</td><td style="padding:3px 6px;">计数（三元组，问 FALSE）</td></tr><tr><td style="padding:3px 6px;">2020-21</td><td style="padding:3px 6px;">化简</td><td style="padding:3px 6px;">计数（有序对）</td></tr><tr><td style="padding:3px 6px;">2021-22</td><td style="padding:3px 6px;"><b>计数</b>（选项是有序对）</td><td style="padding:3px 6px;">化简</td></tr><tr><td style="padding:3px 6px;">2022-23</td><td style="padding:3px 6px;">化简</td><td style="padding:3px 6px;">化简（结果 0）</td></tr><tr><td style="padding:3px 6px;">2023-24</td><td style="padding:3px 6px;"><b>计数</b></td><td style="padding:3px 6px;">化简</td></tr><tr><td style="padding:3px 6px;">2024-25</td><td style="padding:3px 6px;"><b>计数</b></td><td style="padding:3px 6px;">化简</td></tr></table></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">🔗 两种题是同一件事的两面</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>计数题</b>最快解法 = 先化简，化成 <code>A</code> / <code>1</code> / <code>AB</code> 后直接数</li><li><b>化简题</b>的验证 = 枚举真值表，两边逐行对照</li><li>本课收录 <b>7 道已验算真题</b>：5 道例题 + 2 道作业</li></ul></div></div>
 </section>
 
 <section class="slide">
   <div class="left">
-    <div class="kicker">总结</div>
-    <h2>一张表 <span class="highlight">看完 3 个运算</span></h2>
+    <div class="kicker">基础运算</div>
+    <h2>AND / OR / NOT <span class="highlight">一张表看完</span></h2>
     <p class="subtitle">这张表必须背下来，后面所有题都在查它</p>
-    <table style="font-size:15px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">A·B<br><span style="font-weight:400;font-size:11px;">AND</span></th><th style="padding:4px 6px;">A+B<br><span style="font-weight:400;font-size:11px;">OR</span></th><th style="padding:4px 6px;"><span style="text-decoration:overline;">A</span><br><span style="font-weight:400;font-size:11px;">NOT</span></th><th style="padding:4px 6px;"><span style="text-decoration:overline;">B</span><br><span style="font-weight:400;font-size:11px;">NOT</span></th><th style="padding:4px 6px;">A⊕B<br><span style="font-weight:400;font-size:11px;">XOR</span></th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr></table>
+    <table style="font-size:15px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">A·B<br><span style="font-weight:400;font-size:11px;">AND</span></th><th style="padding:4px 6px;">A+B<br><span style="font-weight:400;font-size:11px;">OR</span></th><th style="padding:4px 6px;"><span style="text-decoration:overline;">A</span><br><span style="font-weight:400;font-size:11px;">NOT A</span></th><th style="padding:4px 6px;"><span style="text-decoration:overline;">B</span><br><span style="font-weight:400;font-size:11px;">NOT B</span></th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr class="hit"><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>1</b></td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">AND 只有最后一行是 1；OR 只有第一行是 0；NOT 就是逐位取反。</p>
   </div>
-  <div class="right"><div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📌 怎么用这张表</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>做题时<b>不存在「想一想」</b> —— 直接查表</li><li>记不住就自己画：2 个变量永远只有 4 行</li><li>这 4 行能推演出第三轮的所有题</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ Junior 组不考 XOR</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A⊕B</code>（异或）在 Junior 卷里<b>没出现过</b>，但见到要认识：「两个不一样才得 1」。</p></div></div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">✍️ 三种写法</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>AB</code> = <code>A · B</code> = <code>A AND B</code><br><code>A + B</code> = <code>A OR B</code>　　<span style="text-decoration:overline;">A</span> = <code>NOT A</code></p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">ACSL 最爱写 <b><code>AB</code></b> —— 省略乘号，两个字母贴在一起就是 AND。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ 两个必须纠正的直觉</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>①</b> <code>AB</code> 不是两位数，是「A 与 B」。<br><b>②</b> <code>1 + 1 = 1</code>，不是 2 —— 布尔代数里<b>只有 0 和 1</b>。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📌 Junior 组不考 XOR</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A⊕B</code>（异或）在 Junior 卷里<b>没出现过</b>，但见到要认识：「两个不一样才得 1」。</p></div></div>
 </section>
 
 <section class="slide compact compare">
@@ -743,7 +701,7 @@ pre .num, code .num { display: inline; min-width: 0; height: auto; background: n
 ④ OR               ← A+B</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">同级的从左往右算。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✅ 三个例子</h3><table style="font-size:13px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">写法</th><th style="padding:4px 6px;">等于</th><th style="padding:4px 6px;">为什么</th></tr><tr><td style="padding:3px 6px;">A + BC</td><td style="padding:3px 6px;">A + (BC)</td><td style="padding:3px 6px;">AND 比 OR 高</td></tr><tr><td style="padding:3px 6px;"><span style="text-decoration:overline;">A</span>B</td><td style="padding:3px 6px;">(<span style="text-decoration:overline;">A</span>)(B)</td><td style="padding:3px 6px;">NOT 比 AND 高</td></tr><tr><td style="padding:3px 6px;">A + <span style="text-decoration:overline;">B</span> · C</td><td style="padding:3px 6px;">A + ((<span style="text-decoration:overline;">B</span>)(C))</td><td style="padding:3px 6px;">两层都不一样</td></tr></table></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⚠️ AND 比 OR 高</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">这是<b>唯一</b>反直觉的地方。学生凭直觉会把 <code>A + BC</code> 读成 <code>(A + B)C</code>，这是错的。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">🛡️ 保命办法</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">拿不准就<b>加括号</b>。加括号永远不会改变原意，只会让你算对。<br><br>养成习惯：<b>看到没有括号的式子，先在心里补满括号。</b></p></div>
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⚠️ AND 比 OR 高</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">这是<b>唯一</b>反直觉的地方。凭直觉会把 <code>A + BC</code> 读成 <code>(A + B)C</code>，这是错的。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">🛡️ 保命办法</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">拿不准就<b>加括号</b>。加括号永远不改变原意，只会让你算对。<br><br>养成习惯：<b>看到没有括号的式子，先在心里补满括号。</b></p></div>
   </div>
 </section>
 
@@ -763,7 +721,7 @@ AB    = 1 · 0 = 0</div><p style="font-size:13px; line-height:1.8; margin-top:4p
 
 <section class="slide compact compare">
   <div class="head">
-    <div class="kicker">工具 1 / 3</div>
+    <div class="kicker">工具 1</div>
     <h2>真值表 · <span class="highlight">万能解法</span></h2>
     <p class="subtitle">2 个变量 4 行，3 个变量 8 行</p>
   </div>
@@ -771,7 +729,7 @@ AB    = 1 · 0 = 0</div><p style="font-size:13px; line-height:1.8; margin-top:4p
     <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 2 个变量 · 4 行</h3><table style="font-size:14px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">#</th><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">2</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">3</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">4</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">顺序 = 二进制计数：00 → 01 → 10 → 11。<b>不要乱跳</b>，跳了就会漏。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">📋 3 个变量 · 8 行</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">#</th><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">C</th></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">2</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">3</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">4</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">5</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">6</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">7</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">8</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr></table></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">⏱️ 为什么值得画</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>2 个变量只有 4 种组合，<b>枚举一遍就知道答案</b></li><li>这就是「有序对计数」的标准解法</li><li>化简算错时，真值表能兜底</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⏱️ 时间</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">2 个变量 <b>1 分钟</b>，3 个变量 <b>2 分钟</b>。</p></div>
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">⏱️ 为什么值得画</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>2 个变量只有 4 种组合，<b>枚举一遍就知道答案</b></li><li>这就是「有序对计数」的标准解法</li><li>化简算错时，真值表能兜底</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⏱️ 时间标准</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">2 个变量 <b>1 分钟</b>，3 个变量 <b>2 分钟</b>。<br>化简题出结果 <b>2 分钟</b>，计数题出答案 <b>3 分钟</b>。</p></div>
   </div>
 </section>
 
@@ -785,54 +743,7 @@ AB    = 1 · 0 = 0</div><p style="font-size:13px; line-height:1.8; margin-top:4p
     <div class="card q-card"><div class="qa-tag">演示</div><div class="qa-expr">How many ordered pairs make <b>A + <span style="text-decoration:overline;">B</span></b> TRUE?</div><div class="q-note">选项：A. 0　B. 1　C. 2　D. 3　E. 4</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;"><span style="text-decoration:overline;">B</span></th><th style="padding:4px 6px;">A + <span style="text-decoration:overline;">B</span></th><th style="padding:4px 6px;">真?</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr></table><p style="font-size:13.5px; line-height:1.8; margin-top:4px;">4 行里 <b>3 行</b>为真 → 答案 <b>D. 3</b></p></div></details></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📐 要点</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>先单独算一列 <b>NOT B</b>，再算整列</li><li>每一行独立判断，不要跨行推理</li><li>最后数 ✅ 的个数</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 「有序」是什么意思</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">有序对是 <b>(A, B)</b> —— <code>(0,1)</code> 和 <code>(1,0)</code> 是<b>两个不同</b>的答案。<br><br>英文：2 个变量叫 <b>ordered pair</b>，3 个变量叫 <b>ordered triple</b>。</p></div>
-  </div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">工具 1 · 变体</div>
-    <h2>问 <span class="highlight">FALSE</span> 怎么办</h2>
-    <p class="subtitle">每年都有人栽在 TRUE / FALSE 上</p>
-  </div>
-  <div class="left">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🔀 两种做法</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>总数减法</b>：数出为真的个数，用总数减（2 变量 4 个 / 3 变量 8 个）</li><li><b>加一层 NOT</b>：给整个表达式套上 NOT，再数为真的个数</li></ol><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">推荐第一种 —— 不容易多错一层。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">📄 真题原型</h3><div class="card q-card"><div class="qa-tag">2019-2020 Q2</div><div class="qa-expr">Which ordered triples make the following boolean expression <b>FALSE</b>?</div><div class="q-note">官方答案：<b>(1,1,0)</b></div></div></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⚠️ 三处要看清楚</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>TRUE</b> 还是 <b>FALSE</b></li><li><b>ordered pair</b>（2 个变量）还是 <b>ordered triple</b>（3 个变量）</li><li>问<b>「多少个」</b>（选项是数字）还是<b>「哪个」</b>（选项是有序对）</li></ul></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">✍️ 动作</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">读题第一件事：用笔把 <code>TRUE</code> / <code>FALSE</code> <b>圈出来</b>。<br>30 秒的事，能救回 1 分。</p></div>
-  </div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">工具 2 / 3</div>
-    <h2>化简 · 先记住 <span class="highlight">3 条</span></h2>
-    <p class="subtitle">这三条覆盖了真题里 80% 的化简步骤</p>
-  </div>
-  <div class="left">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 三条基本定律</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">名称</th><th style="padding:4px 6px;">式子</th><th style="padding:4px 6px;">读法</th></tr><tr><td style="padding:3px 6px;">同一律</td><td style="padding:3px 6px;"><code>A + A = A</code>　<code>A · A = A</code></td><td style="padding:3px 6px;">同类项并成一个</td></tr><tr><td style="padding:3px 6px;">互补律</td><td style="padding:3px 6px;"><code>A + <span style="text-decoration:overline;">A</span> = 1</code>　<code>A · <span style="text-decoration:overline;">A</span> = 0</code></td><td style="padding:3px 6px;">变量和它的反</td></tr><tr><td style="padding:3px 6px;">恒等律</td><td style="padding:3px 6px;"><code>A + 1 = 1</code>　<code>A · 1 = A</code><br><code>A + 0 = A</code>　<code>A · 0 = 0</code></td><td style="padding:3px 6px;">0 和 1 的特殊行为</td></tr></table></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">⭐ 最值钱的一条</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">看到 <code>X + <span style="text-decoration:overline;">X</span></code> 立刻写 <b>1</b>；看到 <code>X · <span style="text-decoration:overline;">X</span></code> 立刻写 <b>0</b>。真题里出现率极高。</p></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⚠️ A + 1 = 1，不是 A</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">这是<b>最反直觉</b>的一条。「或」的规则是<b>有一个 1 就是 1</b>，所以 1 会把整个式子吃掉。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">2024-2025 第 1 题就是靠这一条塌成 1 的。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🧠 记不住怎么办</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">代入两组值验一验。比如 <code>A + 1</code>：A=0 得 1，A=1 得 1 → 恒等于 1 ✓</p></div>
-  </div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">工具 2 · 演示</div>
-    <h2>先化简，<span class="highlight">再数</span></h2>
-    <p class="subtitle">两条路都要会 —— 化简算错时用真值表兜底</p>
-  </div>
-  <div class="left">
-    <div class="card q-card"><div class="qa-tag">演示</div><div class="qa-expr">How many ordered pairs make <b>A(AB + <span style="text-decoration:overline;">B</span>)</b> TRUE?</div><div class="q-note">选项：A. 0　B. 1　C. 2　D. 3　E. 4</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><div class="code-block">A(AB + ~B)
-= A·AB + A·~B      ← 分配律
-= AB + A~B          ← AA = A
-= A(B + ~B)         ← 提公因式 A
-= A·1               ← B + ~B = 1
-= A                 ← A·1 = A</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">化简成 <code>A</code> → A=1 的两行都成立 → <b>C. 2</b></p></div></details></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">⏱️ 两种解法对比</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">方法</th><th style="padding:4px 6px;">耗时</th><th style="padding:4px 6px;">可靠性</th></tr><tr><td style="padding:3px 6px;">化简法</td><td style="padding:3px 6px;"><b>40 秒</b></td><td style="padding:3px 6px;">高（但代数学错就全错）</td></tr><tr><td style="padding:3px 6px;">真值表</td><td style="padding:3px 6px;">90 秒</td><td style="padding:3px 6px;">极高（不会错，只是慢）</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">考试用化简，检查用真值表。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✅ 化简结果只有这几种</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">化简成</th><th style="padding:4px 6px;">为真的有序对</th></tr><tr><td style="padding:3px 6px;"><code>1</code></td><td style="padding:3px 6px;">全部（2 变量 4 / 3 变量 8）</td></tr><tr><td style="padding:3px 6px;"><code>0</code></td><td style="padding:3px 6px;">一个都没有</td></tr><tr><td style="padding:3px 6px;"><code>A</code></td><td style="padding:3px 6px;">2 个 / 4 个</td></tr><tr><td style="padding:3px 6px;"><code>AB</code></td><td style="padding:3px 6px;">1 个 / 2 个</td></tr><tr><td style="padding:3px 6px;"><code>A + B</code></td><td style="padding:3px 6px;">3 个 / 6 个</td></tr></table></div>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">🔀 问 FALSE 怎么办</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>总数减法</b>：数出为真的个数，用总数减（2 变量 4 个 / 3 变量 8 个）</li><li><b>加一层 NOT</b>：给整个表达式套上 NOT，再数为真的个数</li></ol><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">推荐第一种 —— 不容易多错一层。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 三处要看清楚</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>TRUE</b> 还是 <b>FALSE</b></li><li><b>ordered pair</b>（2 变量）还是 <b>ordered triple</b>（3 变量）</li><li>问<b>「多少个」</b>（选项是数字）还是<b>「哪个」</b>（选项是有序对）</li></ul></div>
   </div>
 </section>
 
@@ -851,8 +762,7 @@ AB    = 1 · 0 = 0</div><p style="font-size:13px; line-height:1.8; margin-top:4p
    → 目标：变成  A / ~A / AB / A+B / 1 / 0  之一
 
 ④ 数
-   → 1 对全部；0 对一个没有；A 对一半；AB 对 1 个
-   → 拿不准就画真值表逐行代入</div><div class="practice" style="margin-top:12px;"><div class="label">顺序不能颠倒</div><p style="font-size:14px; line-height:1.8; margin-top:4px;">很多人上来就画真值表，4 行写满才发现只要化简一步就出答案。<b>先看能不能化简</b>，化不动再枚举。</p></div>
+   → 查秒算表；拿不准就画真值表逐行代入</div><div class="practice" style="margin-top:12px;"><div class="label">顺序不能颠倒</div><p style="font-size:14px; line-height:1.8; margin-top:4px;">很多人上来就画真值表，4 行写满才发现只要化简一步就出答案。<b>先看能不能化简</b>，化不动再枚举。</p></div>
   </div>
   <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔢 秒算表（必背）</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">化简结果</th><th style="padding:4px 6px;">2 变量</th><th style="padding:4px 6px;">3 变量</th></tr><tr><td style="padding:3px 6px;"><code>1</code></td><td style="padding:3px 6px;"><b>4</b></td><td style="padding:3px 6px;"><b>8</b></td></tr><tr><td style="padding:3px 6px;"><code>0</code></td><td style="padding:3px 6px;"><b>0</b></td><td style="padding:3px 6px;"><b>0</b></td></tr><tr><td style="padding:3px 6px;"><code>A</code></td><td style="padding:3px 6px;"><b>2</b></td><td style="padding:3px 6px;"><b>4</b></td></tr><tr><td style="padding:3px 6px;"><code><span style="text-decoration:overline;">A</span></code></td><td style="padding:3px 6px;"><b>2</b></td><td style="padding:3px 6px;"><b>4</b></td></tr><tr><td style="padding:3px 6px;"><code>AB</code></td><td style="padding:3px 6px;"><b>1</b></td><td style="padding:3px 6px;"><b>2</b></td></tr><tr><td style="padding:3px 6px;"><code>A+B</code></td><td style="padding:3px 6px;"><b>3</b></td><td style="padding:3px 6px;"><b>6</b></td></tr><tr><td style="padding:3px 6px;"><code>A+B+C</code></td><td style="padding:3px 6px;">—</td><td style="padding:3px 6px;"><b>7</b></td></tr></table></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 最容易漏的一格</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A</code> 有 <b>2</b> 个有序对：<code>(1,0)</code> 和 <code>(1,1)</code>。<br>很多人只想到 <code>(1,1)</code>，忘了 <code>B</code> 取什么都可以。</p></div></div>
 </section>
@@ -889,7 +799,7 @@ AB    = 1 · 0 = 0</div><p style="font-size:13px; line-height:1.8; margin-top:4p
 = A + B                ← 消去律：A + ~AB = A + B</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">化简成 <code>A + B</code> → 4 行里 3 行为真 → <b>D. 3</b></p></div></details></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔑 用了两条定律</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><code>B · <span style="text-decoration:overline;">B</span> = 0</code> —— 互补律</li><li><code>A + <span style="text-decoration:overline;">A</span>B = A + B</code> —— <b>消去律</b>（L8 会重点讲）</li></ul></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">📋 直接画表验证</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">A+B</th><th style="padding:4px 6px;">真?</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">3 个 ✅ → D. 3 ✓</p></div>
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔑 用了两条定律</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><code>B · <span style="text-decoration:overline;">B</span> = 0</code> —— 互补律</li><li><code>A + <span style="text-decoration:overline;">A</span>B = A + B</code> —— <b>消去律</b></li></ul></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">📋 直接画表验证</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">A+B</th><th style="padding:4px 6px;">真?</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✅</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">3 个 ✅ → D. 3 ✓</p></div>
   </div>
 </section>
 
@@ -900,99 +810,205 @@ AB    = 1 · 0 = 0</div><p style="font-size:13px; line-height:1.8; margin-top:4p
     <p class="subtitle">官方答案 A. (0,0)</p>
   </div>
   <div class="left">
-    <div class="card q-card"><div class="qa-tag">真题 · 2021-2022 Q1</div><div class="qa-expr">Which ordered pair makes the following Boolean expression <b>TRUE</b>?<br><br><b><span style="text-decoration:overline;">A</span>(AB + <span style="text-decoration:overline;">B</span>)</b></div><div class="q-note">A. (0,0)　B. (0,1)　C. (1,0)　D. (1,1)　E. (0,2)</div></div>
-  </div>
-  <div class="right">
-    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⚠️ 这题的选项不是数字</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">问「<b>哪个</b>」时选项是具体的<b>有序对</b>，问「<b>多少个</b>」时选项是数字 —— 读题时先看清楚。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">题面里 <code>ordered pair</code> 前面是 <b>which</b> 还是 <b>how many</b>，决定了解法。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">💡 换成代入法更快</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">选项只有 4 个有序对时，<b>逐个代进去算</b>往往比化简快 —— 尤其是不确定自己化简对不对的时候。</p></div>
-  </div>
-</section>
-
-<section class="slide compact compare">
-  <div class="head">
-    <div class="kicker">专项 · 真题</div>
-    <h2>2021-2022 第 1 题 <span class="highlight">逐步化简</span></h2>
-    <p class="subtitle">两个变量都必须为 0</p>
-  </div>
-  <div class="left">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📐 化简过程</h3><div class="code-block">~A(AB + ~B)
+    <div class="card q-card"><div class="qa-tag">真题 · 2021-2022 Q1</div><div class="qa-expr">Which ordered pair makes the following Boolean expression <b>TRUE</b>?<br><br><b><span style="text-decoration:overline;">A</span>(AB + <span style="text-decoration:overline;">B</span>)</b></div><div class="q-note">A. (0,0)　B. (0,1)　C. (1,0)　D. (1,1)　E. (0,2)</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><div class="code-block">~A(AB + ~B)
 = ~A·AB + ~A·~B     ← 分配律
 = 0 + ~A~B          ← ~A·A = 0
-= ~A~B              ← 去掉 0</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">结果 <code>~A~B</code>：A 为 0 <b>且</b> B 为 0 才成立。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✅ 代入验证</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">(A,B)</th><th style="padding:4px 6px;"><span style="text-decoration:overline;">A</span><span style="text-decoration:overline;">B</span></th><th style="padding:4px 6px;">真?</th></tr><tr class="hit"><td style="padding:3px 6px;">(0,0)</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>✅</b></td></tr><tr><td style="padding:3px 6px;">(0,1)</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">(1,0)</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">(1,1)</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr></table></div>
+= ~A~B              ← 去掉 0</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">结果 <code>~A~B</code>：A 为 0 <b>且</b> B 为 0 才成立。</p></div></details></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">🎯 结论</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">只有 <code>(0,0)</code> 使表达式为真 → 官方答案 <b>A. (0,0)</b>。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">注意：这和「有多少个」题的答案是同一个数（1 个），只是问法不同。</p></div>
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">✅ 代入验证</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">(A,B)</th><th style="padding:4px 6px;"><span style="text-decoration:overline;">A</span><span style="text-decoration:overline;">B</span></th><th style="padding:4px 6px;">真?</th></tr><tr class="hit"><td style="padding:3px 6px;">(0,0)</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>✅</b></td></tr><tr><td style="padding:3px 6px;">(0,1)</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">(1,0)</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr><tr><td style="padding:3px 6px;">(1,1)</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"></td></tr></table></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 选项不是数字 + 结论</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">题面 <code>ordered pair</code> 前面是 <b>which</b> 还是 <b>how many</b>，决定选项是<b>有序对</b>还是<b>数字</b>。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">只有 <code>(0,0)</code> 为真 → <b>A. (0,0)</b>；换成「多少个」就是 1 个。</p></div>
   </div>
 </section>
 
 <section class="slide compact compare">
   <div class="head">
-    <div class="kicker">专项 · 真题</div>
-    <h2>2022-2023 第 2 题 <span class="highlight">化简成 0</span></h2>
-    <p class="subtitle">官方答案 A. 0</p>
+    <div class="kicker">定律 1 / 5</div>
+    <h2><span class="highlight">分配律</span> · 拆和合</h2>
+    <p class="subtitle">正向展开、反向提公因式</p>
   </div>
   <div class="left">
-    <div class="card q-card"><div class="qa-tag">真题 · 2022-2023 Q2</div><div class="qa-expr">Simplify the following Boolean expression:<br><br><b>(AB)(<span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span>)</b></div><div class="q-note">选项里有一个是 <b>0</b> —— 别不敢选</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><div class="code-block">(AB)(~A + ~B)
-= AB~A + AB~B        ← 分配律
-= 0 + 0              ← A·~A = 0，B·~B = 0
-= 0</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">化简成 <b>0</b> → 一个有序对都不成立 → <b>A. 0</b></p></div></details></div>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 三种形式</h3><div class="code-block">正向：  A(B + C) = AB + AC
+反向：  AB + AC = A(B + C)      ← 提公因式
+布尔特有：A + BC = (A + B)(A + C)</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">前两条和普通代数一样，第三条是<b>布尔代数独有</b>的。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">🧪 验证第三条</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">C</th><th style="padding:4px 6px;">A+BC</th><th style="padding:4px 6px;">(A+B)(A+C)</th><th style="padding:4px 6px;">一样?</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">✓</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">✓</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✓</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">✓</td></tr></table></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔑 为什么一定是 0</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>AB</code> 要求 A 和 B <b>都为 1</b>；<br><code><span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span></code> 要求 A 和 B <b>至少一个为 0</b>。<br><br>两个要求<b>互相矛盾</b>，所以永远为假。</p></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 学生最不敢选的答案</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">化简成 <b>0</b> 是完全正常的 —— 说明电路/表达式自相矛盾。每年都有人因为「总得有几个成立吧」而选错。</p></div>
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">⭐ 反向分配是主力</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>AB + AC = A(B + C)</code> —— <b>提公因式</b>。真题里几乎每道化简题都要用一次。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">提完公因式，括号里往往出现 <code>B + B̄</code>，然后塌成 1。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">⚠️ 别硬背第三条</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A + BC = (A+B)(A+C)</code> 记不住没关系 —— 用的时候代入两组值验一下。</p></div>
   </div>
 </section>
 
 <section class="slide compact compare">
   <div class="head">
-    <div class="kicker">陷阱 1 / 3</div>
-    <h2>AND 比 OR <span class="highlight">高</span></h2>
-    <p class="subtitle">没有括号时，先 AND 后 OR</p>
+    <div class="kicker">定律 2-3 / 5</div>
+    <h2><span class="highlight">吸收律 vs 消去律</span></h2>
+    <p class="subtitle">长得像，结果完全不同 —— 看横线在哪一项上</p>
   </div>
   <div class="left">
-    <div class="card" style="border-left:4px solid var(--red);"><h3 style="color:var(--red);">❌ 错误读法</h3><div class="code-block">A + BC  被读成  (A + B)C</div><p style="font-size:14px; line-height:1.8; margin-top:4px;">这是最常见的第一类错误 —— 因为日常语言里「A 加上 B 和 C」的顺序感很强。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">✅ 正确读法</h3><div class="code-block">A + BC  =  A + (BC)</div><p style="font-size:14px; line-height:1.8; margin-top:4px;">「AND 结合得更紧」，所以 BC 先算出来，再和 A 做 OR。</p></div>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 吸收律（吃掉多余项）</h3><div class="code-block">A + AB = A          ← AB 被 A 吸收
+A(A + B) = A        ← A+B 被 A 吸收</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">直觉：<code>A</code> 已经涵盖 <code>AB</code> 成立的所有情况。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">🧪 验证 A + AB = A</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">AB</th><th style="padding:4px 6px;">A+AB</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">两列的 4 行完全一样 ✓</p></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">🧪 用一组值区分</h3><table style="font-size:12px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">C</th><th style="padding:4px 6px;">A+(BC)</th><th style="padding:4px 6px;">(A+B)C</th><th style="padding:4px 6px;">一样?</th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">一样</td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">一样</td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">一样</td></tr><tr class="hl"><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>1</b></td><td style="padding:3px 6px;"><b>0</b></td><td style="padding:3px 6px;"><b>✘ 不一样</b></td></tr></table></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">🛡️ 动作</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">做题第一步永远是<b>给表达式加满括号</b>。加了括号再算，错不了。</p></div>
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">💎 消去律（B 要留下）</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A + <span style="text-decoration:overline;">A</span>B = A + B</code><br><br>对比：<br><code>A + AB = A</code>（吸收，B 没了）<br><code>A + <span style="text-decoration:overline;">A</span>B = A + B</code>（消去，B 还在）</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ 最容易混的一对</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">上划线在<b>哪一项</b>上，决定了用哪条定律。<br><br><code>A + AB</code> → 吸收律<br><code>A + <span style="text-decoration:overline;">A</span>B</code> → 消去律</p></div>
   </div>
 </section>
 
 <section class="slide compact compare">
   <div class="head">
-    <div class="kicker">陷阱 2-3 / 3</div>
-    <h2><span class="highlight">A + 1 = 1</span> 与读题细节</h2>
-    <p class="subtitle">这两条每年都扣分</p>
+    <div class="kicker">定律 4-5 / 5</div>
+    <h2><span class="highlight">互补 · 恒等 · 重复 · 对合</span></h2>
+    <p class="subtitle">四条打包，塌陷式化简全靠它们</p>
   </div>
   <div class="left">
-    <div class="card" style="border-left:4px solid var(--red);"><h3 style="color:var(--red);">❌ 坑 ② A + 1 写成 A</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>A + 1</code>：A=0 时得 1，A=1 时得 1 → <b>恒等于 1</b>。<br><br>学生直觉觉得「A 加了个 1 应该还是 A」，但「或」的规则是<b>有一个 1 就是 1</b>。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">❌ 坑 ③ 读题漏细节</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>问 <b>TRUE</b> 还是问 <b>FALSE</b></li><li>问 <b>多少个</b>（选项数字）还是 <b>哪个</b>（选项有序对）</li><li>是 <b>ordered pair</b>（2 变量）还是 <b>ordered triple</b>（3 变量）</li></ul></div>
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 互补律 + 恒等律</h3><div class="code-block">A + <span style="text-decoration:overline;">A</span> = 1        A · <span style="text-decoration:overline;">A</span> = 0
+A + 1 = 1        A · 1 = A
+A + 0 = A        A · 0 = 0</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">前两行是互补律；后两行是恒等律 —— 0 和 1 的特殊行为。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">💥 塌陷式化简</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">只要出现 <code>X + <span style="text-decoration:overline;">X</span></code>，立刻写 <b>1</b>；这个 1 会把周围的项<b>全部吃掉</b>：<br><br><code>AB + 1 = 1</code>、<code>A + 1 = 1</code> —— 一路塌到底。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">2024-2025 第 1 题就是靠这一条从 4 项塌成 1 的。</p></div>
   </div>
   <div class="right">
-    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📋 考场自检 3 条（30 秒）</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>变量几个？→ 总数是 4 还是 8</li><li>问真还是问假？</li><li>选项是数字还是有序对？</li></ol></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📊 6 年真题的「假」题</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">2019-2020 第 2 题问的是 <b>FALSE</b>，答案是 <code>(1,1,0)</code>。如果按「问真」去做，会得到 7 个 —— 选项里根本没有。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">选项里找不到自己的答案时，第一反应应该是「我是不是看反了」。</p></div>
+    <div class="card" style="border-left:4px solid var(--blue);"><h3 style="color:var(--blue);">📜 重复律 + 对合律</h3><div class="code-block">A + A = A          A · A = A
+A + A + A = A      ← 加多少个都一样
+NOT (NOT A) = A    ← 两道横线 = 没有横线</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">布尔代数里<b>没有 2A、没有 A²</b>。</p></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ 两个常见错写</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><code>A · A = A²</code> ✘ —— 布尔代数没有平方</li><li><code>A + A = 2A</code> ✘ —— 没有 2</li><li><code>A + 1 = A</code> ✘ —— 恒为 1，不是 A</li></ul></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">定律 · 德摩根</div>
+    <h2><span class="highlight">德摩根</span> · 长横线断两截</h2>
+    <p class="subtitle">第四轮的数字电路全靠它</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📜 两条</h3><div class="code-block">NOT(AB)    = <span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span>      ← 长线断开，· 变 +
+NOT(A + B) = <span style="text-decoration:overline;">A</span> · <span style="text-decoration:overline;">B</span>      ← 长线断开，+ 变 ·</div><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">长横线盖住几个变量，就断成几段，每个都戴帽，中间的符号翻转。</p></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">🧪 真值表验证左边那条</h3><table style="font-size:11.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">A</th><th style="padding:4px 6px;">B</th><th style="padding:4px 6px;">AB</th><th style="padding:4px 6px;">NOT(AB)</th><th style="padding:4px 6px;"><span style="text-decoration:overline;">A</span></th><th style="padding:4px 6px;"><span style="text-decoration:overline;">B</span></th><th style="padding:4px 6px;"><span style="text-decoration:overline;">A</span>+<span style="text-decoration:overline;">B</span></th></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>1</b></td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>1</b></td></tr><tr><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>1</b></td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>1</b></td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>1</b></td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>1</b></td></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;"><b>0</b></td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;">0</td><td style="padding:3px 6px;"><b>0</b></td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">最后两列完全一样 ✓</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">🗣️ 口诀</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><b>「横线断开，符号翻转，每个变量都戴帽」</b></p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">横线覆盖 <code>AB</code> → 断成两段 → <code>Ā</code> 加 <code>B̄</code>；原来隐含的「乘」变「加」。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">⚠️ 三个变量的情况</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;"><code>NOT(ABC) = <span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span> + <span style="text-decoration:overline;">C</span></code><br><code>NOT(A + B + C) = <span style="text-decoration:overline;">A</span><span style="text-decoration:overline;">B</span><span style="text-decoration:overline;">C</span></code></p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">盖住 3 个就断 3 段。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">定律 · 德摩根进阶</div>
+    <h2>横线套横线 <span class="highlight">怎么断</span></h2>
+    <p class="subtitle">从最外层开始，一层一层剥</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">📐 4 步</h3><div class="code-block">① 找最长的横线（最外层的 NOT）
+② 断开 → 中间的符号翻转
+③ 被盖住的每个变量都戴帽
+④ 帽子重复两次就消掉（对合律）</div></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">📝 例子</h3><div class="code-block">NOT( ~A + B )
+= NOT(~A) · ~B        ← 断开，+ 变 ·
+= A · ~B              ← 双重否定消掉
+= A~B</div></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">🧪 一步一验</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">每断完一层，<b>代入一组值抽查</b>：<br>原式取 A=1, B=0 → NOT(0 + 0) = NOT(0) = 1<br>结果 A·B̄ = 1·1 = 1 ✓</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">这一招能挡住 90% 的断线错误。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🎯 为什么要学这么细</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">第四轮的数字电路（编号未定）里，<b>NAND 门</b>就是 <code>NOT(AB)</code>，<b>NOR 门</b>就是 <code>NOT(A+B)</code> —— 全靠德摩根翻译。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">今天练熟，第四轮那 2 分就是送的。</p></div>
   </div>
 </section>
 
 <section class="slide">
   <div class="left">
-    <div class="kicker">方法回顾</div>
-    <h2>一张图 <span class="highlight">带走</span></h2>
-    <p class="subtitle">考前 3 分钟过一遍</p>
-    <div class="code-block">① 数变量   →  2 个：4 行    3 个：8 行
-② 加括号   →  看清 NOT 盖住谁、AND 的边界在哪
-③ 化简     →  目标：A / ~A / AB / A+B / 1 / 0
-④ 数       →  查秒算表，或画真值表逐行代入
-⑤ 对照选项 →  不在选项里，回头检查 TRUE/FALSE 和变量个数</div>
+    <div class="kicker">总结</div>
+    <h2>一张表 <span class="highlight">带走全部定律</span></h2>
+    <p class="subtitle">截图存下来，考前背这张</p>
+    <table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">#</th><th style="padding:4px 6px;">名称</th><th style="padding:4px 6px;">等式</th></tr><tr><td style="padding:3px 6px;">1</td><td style="padding:3px 6px;">同一律（重复律）</td><td style="padding:3px 6px;"><code>A + A = A</code>　<code>A · A = A</code></td></tr><tr><td style="padding:3px 6px;">2</td><td style="padding:3px 6px;">互补律</td><td style="padding:3px 6px;"><code>A + <span style="text-decoration:overline;">A</span> = 1</code>　<code>A · <span style="text-decoration:overline;">A</span> = 0</code></td></tr><tr><td style="padding:3px 6px;">3</td><td style="padding:3px 6px;">恒等律</td><td style="padding:3px 6px;"><code>A + 1 = 1</code>　<code>A + 0 = A</code>　<code>A · 1 = A</code>　<code>A · 0 = 0</code></td></tr><tr><td style="padding:3px 6px;">4</td><td style="padding:3px 6px;">交换律</td><td style="padding:3px 6px;"><code>A + B = B + A</code>　<code>AB = BA</code></td></tr><tr><td style="padding:3px 6px;">5</td><td style="padding:3px 6px;">结合律</td><td style="padding:3px 6px;"><code>(A + B) + C = A + (B + C)</code></td></tr><tr><td style="padding:3px 6px;">6</td><td style="padding:3px 6px;"><b>分配律</b></td><td style="padding:3px 6px;"><code>A(B + C) = AB + AC</code>　<code>AB + AC = A(B + C)</code></td></tr><tr><td style="padding:3px 6px;">7</td><td style="padding:3px 6px;"><b>吸收律</b></td><td style="padding:3px 6px;"><code>A + AB = A</code>　<code>A(A + B) = A</code></td></tr><tr><td style="padding:3px 6px;">8</td><td style="padding:3px 6px;"><b>消去律</b></td><td style="padding:3px 6px;"><code>A + <span style="text-decoration:overline;">A</span>B = A + B</code>　<code>A(<span style="text-decoration:overline;">A</span> + B) = AB</code></td></tr><tr><td style="padding:3px 6px;">9</td><td style="padding:3px 6px;">对合律</td><td style="padding:3px 6px;"><code>NOT NOT A = A</code></td></tr><tr><td style="padding:3px 6px;">10</td><td style="padding:3px 6px;"><b>德摩根</b></td><td style="padding:3px 6px;"><code>NOT(AB) = <span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span></code>　<code>NOT(A + B) = <span style="text-decoration:overline;">A</span><span style="text-decoration:overline;">B</span></code></td></tr></table><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">标粗的 4 条（6 / 7 / 8 / 10）覆盖了真题里 90% 的步骤，其余 6 条认得出就行。</p>
   </div>
-  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">⏱️ 达标标准</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>真值表：<b>1 分钟</b>画完 4 行</li><li>化简：<b>2 分钟</b>出结果</li><li>计数：<b>3 分钟</b>出答案</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">📝 今天回去要做</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>课后作业：6 年真题 12 道布尔代数题，限时 30 分钟</li><li>真值表模板默写 3 遍（2 变量 + 3 变量）</li><li>记熟 3 条基本定律和秒算表</li></ol></div></div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🎯 优先背这 4 条</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>分配律</b> —— 提公因式</li><li><b>吸收律</b> —— <code>A + AB = A</code></li><li><b>消去律</b> —— <code>A + <span style="text-decoration:overline;">A</span>B = A + B</code></li><li><b>德摩根</b> —— 长横线断开翻符号</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 表里没有的</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">有些教材会写更复杂的定律 —— <b>不需要</b>。这 10 条能化简所有真题。</p></div></div>
 </section>
 
-<section class="slide title-slide">
+<section class="slide">
   <div class="left">
-    <div class="kicker">下一节 · L8</div>
-    <h1>布尔代数 <span class="highlight">②</span></h1>
-    <p class="subtitle">L7 学了「数有序对」，L8 专攻「化简」—— 第三轮第 2 题</p>
-    <div class="card" style="border-left:4px solid var(--purple); text-align:left; max-width:860px; margin-top:10px;">
-      <h3 style="color:var(--purple);">🎯 本课重点</h3>
-      <ol style="font-size:15px; line-height:1.85; padding-left:22px; margin-top:6px;"><li><b>五条化简定律</b>：分配律 / 吸收律 / 消去律 / 互补律 / 重复律</li><li><b>德摩根定律</b>：长横线断开，符号翻转</li><li><b>双向验证</b>：化简完代入真值表核对</li><li><b>6 年真题</b>：7 道化简题全部刷完</li><li><b>今天学的是基础</b>：L8 的每一步都要用到</li></ol>
-    </div>
+    <div class="kicker">策略</div>
+    <h2>化简按这个 <span class="highlight">6 步</span> 试</h2>
+    <p class="subtitle">走不通就换一条，不用重来</p>
+    <div class="code-block">① 去括号      →  分配律展开
+② 找互补      →  出现 X 和 ~X，合并成 1（或 0）
+③ 找重复      →  A + AB 型，用吸收律吃掉
+④ 提公因式    →  AB + AC = A(B + C)
+⑤ 用德摩根    →  遇到长横线先断
+⑥ 反复 ①-⑤  →  直到化不动</div>
   </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">⏱️ 真题平均只要 3 步</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">如果走了 <b>6 步以上</b>还没化简完，<b>一定是走错路了</b> —— 退回上一步换方向，不用从头来。</p></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🔀 方向不唯一</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">化简路径不止一条。先展开再合并，或者先提公因式再展开，都能到终点。<br>选<b>看起来更短</b>的那条。</p></div></div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">专项 · 真题</div>
+    <h2>2024-2025 第 2 题 <span class="highlight">长线盖住整组</span></h2>
+    <p class="subtitle">官方答案 A. Ā + B̄</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">真题 · 2024-2025 Q2</div><div class="qa-expr">Simplify the following Boolean expression:<br><br><b>A<span style="text-decoration:overline;">B</span> + <span style="text-decoration:overline;">A(B + <span style="text-decoration:overline;">A</span>)</span></b></div><div class="q-note">A. Ā + B̄　B. Ā + Ā·B̄　C. A + B̄　D. A + B　E. Ā + AB</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><div class="code-block">A~B + ~(A(B + ~A))
+= A~B + ~A + ~(B + ~A)      ← 外层断开，· 变 +
+= A~B + ~A + ~B·A           ← 内层再断，+ 变 ·
+= ~A + A~B + A~B            ← ~(~A) = A
+= ~A + A~B                  ← 重复律 A~B + A~B = A~B
+= ~A + ~B                   ← 消去律：~A + A~B = ~A + ~B</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">化简成 <code>Ā + B̄</code> → <b>A</b></p></div></details></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔑 这题考什么</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>长横线盖住一整组</b> <code>NOT(A(B+Ā))</code> —— 不能只盖 A</li><li>断线要<b>断两层</b>：先断最外层，再断里层</li><li>最后用<b>消去律</b> <code><span style="text-decoration:overline;">A</span> + A<span style="text-decoration:overline;">B</span> = <span style="text-decoration:overline;">A</span> + <span style="text-decoration:overline;">B</span></code> 收尾</li></ul></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">⚠️ 常见错</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">把 <code>NOT(A(B+Ā))</code> 断成 <code>Ā(B+Ā)</code> —— 只给 A 戴帽、符号没翻，这是<b>最典型</b>的德摩根错误。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">专项 · 真题</div>
+    <h2>2022-2023 第 1 题 <span class="highlight">重复项先合并</span></h2>
+    <p class="subtitle">官方答案 D. A + B</p>
+  </div>
+  <div class="left">
+    <div class="card q-card"><div class="qa-tag">真题 · 2022-2023 Q1</div><div class="qa-expr">Simplify the following Boolean expression:<br><br><b>(A + B) + AB + B</b></div><div class="q-note">A. A　B. AB　C. B　D. A + B　E. Ā + B̄</div></div><div class="card ans-card" style="margin-top:8px;"><details><summary style="cursor:pointer; padding:9px 14px; font-weight:700; font-size:14px; color:var(--green-deep); background:rgba(22,163,74,.07); border-radius:8px;">展开答案 · Show Answer</summary><div class="ans-body"><div class="code-block">(A + B) + AB + B
+= A + (B + B) + AB        ← 交换律，B 和 B 放一起
+= A + B + AB              ← 重复律 B + B = B
+= A + B(1 + A)            ← 提公因式 B
+= A + B·1                 ← 恒等律 1 + A = 1
+= A + B</div><p style="font-size:13px; line-height:1.8; margin-top:4px;">化简成 <code>A + B</code> → <b>D</b></p></div></details></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">🔑 三个动作</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>交换律 → 把相同的项挪到一起</li><li>重复律 → <code>B + B = B</code></li><li>恒等律 → <code>1 + A = 1</code></li></ol></div><div class="card" style="border-left:4px solid var(--amber);margin-top:10px;"><h3 style="color:var(--amber);">❌ 干扰项</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>A. A</b> —— 把 B 项全丢了</li><li><b>B. AB</b> —— 把 <code>+</code> 看成了 <code>·</code></li><li><b>C. B</b> —— 把 A 项全丢了</li></ul></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">验证</div>
+    <h2>怎么知道 <span class="highlight">自己算对了</span></h2>
+    <p class="subtitle">考场上的性价比：代入 2 组值</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--purple);"><h3 style="color:var(--purple);">⚡ 代入法（最快）</h3><ol style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>随机取 1 组值，代入原式和化简结果</li><li>若不等 → <b>一定错了</b></li><li>若相等 → <b>还不能确定</b>（可能凑巧）</li><li>再取 1 组，仍相等 → 基本可以交卷</li></ol></div><div class="card" style="border-left:4px solid var(--green);margin-top:10px;"><h3 style="color:var(--green-deep);">📋 真值表法（最稳）</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">2 变量 4 行、3 变量 8 行，<b>两列全等</b>才算对。</p><p style="font-size:13.5px; color:var(--muted); margin-top:6px;">时间够就用这个，不会出错。</p></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">🎯 考场上怎么选</h3><table style="font-size:12.5px; width:100%; border-collapse:collapse;"><tr style="background:rgba(124,58,237,.08);"><th style="padding:4px 6px;">情形</th><th style="padding:4px 6px;">用什么</th></tr><tr><td style="padding:3px 6px;">还剩 5 分钟以上</td><td style="padding:3px 6px;">真值表全验</td></tr><tr><td style="padding:3px 6px;">只剩 1 分钟</td><td style="padding:3px 6px;">代入 2 组值</td></tr><tr><td style="padding:3px 6px;">完全没时间</td><td style="padding:3px 6px;">看哪个选项和自己算的最像</td></tr></table></div><div class="card" style="border-left:4px solid var(--red);margin-top:10px;"><h3 style="color:var(--red);">⚠️ 只代 1 组就交卷 = 赌博</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">2 变量时 4 种组合，随机 1 组<b>凑巧相等</b>的概率是 1/4 —— 看起来验证过了，其实是错的。</p></div>
+  </div>
+</section>
+
+<section class="slide compact compare">
+  <div class="head">
+    <div class="kicker">易错</div>
+    <h2>陷阱 <span class="highlight">合并清单</span></h2>
+    <p class="subtitle">这些坑每年都有人踩</p>
+  </div>
+  <div class="left">
+    <div class="card" style="border-left:4px solid var(--red);"><h3 style="color:var(--red);">❌ 六个坑</h3><ol style="font-size:13.5px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>AND 比 OR 高</b> —— <code>A + BC</code> 不是 <code>(A + B)C</code></li><li><code>A + 1 = 1</code>，写成 <code>A</code></li><li><code>A · A = A</code>，写成 <code>A²</code></li><li><code>A + A = A</code>，写成 <code>2A</code></li><li><b>德摩根断横线忘了翻符号</b>或忘了给变量戴帽</li><li>只化简一半就选答案</li></ol></div><div class="card" style="border-left:4px solid var(--purple);margin-top:10px;"><h3 style="color:var(--purple);">🔍 交卷前 4 条自检</h3><ol style="font-size:13.5px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>化简结果代 <b>2 组值</b>验证</li><li>结果里还有 <code>X + X̄</code> → 没化简完</li><li>结果里还有 <code>A + AB</code> → 漏了吸收律</li><li>5 个选项逐一对照，只有 1 个能全对</li></ol></div>
+  </div>
+  <div class="right">
+    <div class="card" style="border-left:4px solid var(--amber);"><h3 style="color:var(--amber);">📊 读题三处看清楚</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>问 <b>TRUE</b> 还是 <b>FALSE</b>（问 FALSE 就用总数减）</li><li><b>ordered pair</b>（2 变量）还是 <b>ordered triple</b>（3 变量）</li><li>问<b>「多少个」</b>还是<b>「哪个」</b></li></ul></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">🛡️ 找不到答案时</h3><p style="font-size:14px; line-height:1.8; margin-top:4px;">选项里没有自己的答案，第一反应应该是：<b>我是不是看反了 TRUE / FALSE？</b><br>第二步：变量个数数错没有？</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="left">
+    <div class="kicker">方法回顾 + 下一节</div>
+    <h2>一张图 <span class="highlight">带走</span></h2>
+    <p class="subtitle">考前 3 分钟过一遍</p>
+    <div class="code-block">计数题：① 数变量（4 / 8 行） → ② 加括号 → ③ 化简
+        → ④ 查秒算表 → ⑤ 对照选项
+
+化简题：① 去括号 → ② 找互补 → ③ 吸收 → ④ 提公因式
+        → ⑤ 德摩根 → ⑥ 反复直到化不动
+
+验证：  代 2 组值，或画真值表两列比对</div>
+  </div>
+  <div class="right"><div class="card" style="border-left:4px solid var(--green);"><h3 style="color:var(--green-deep);">⏱️ 达标标准</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li>真值表 4 行 <b>1 分钟</b>画完</li><li>计数题 <b>3 分钟</b>出答案</li><li>化简题 <b>2 分钟</b>出结果</li><li>每题都能说出用了哪条定律</li></ul></div><div class="card" style="border-left:4px solid var(--blue);margin-top:10px;"><h3 style="color:var(--blue);">下一节 · L9 数据结构 ①</h3><ul style="font-size:14px; line-height:1.85; padding-left:20px; margin-top:6px;"><li><b>栈</b>：LIFO 后进先出</li><li><b>队列</b>：FIFO 先进先出</li><li>ACSL 的坑：队列也用 PUSH / POP 这两个词</li><li>每步写出容器内容 —— 官方解法就是这个手法</li></ul></div></div>
 </section>
 <div class="nav">
   <a class="home-link secondary" href="index.html">📚 目录</a>
