@@ -105,8 +105,8 @@ fails.append(infix2 == '(2 + 4) * (9 - 6)' and ev(tree2) == 18)
 
 # ---------------- F3 ----------------
 print('\n' + '=' * 72)
-print('F3 · 位运算组合：a = 10110，b = 01101（5 位）')
-a, b = '10110', '01101'
+print('F3 · 位运算组合：a = 10011，b = 01110（5 位）')
+a, b = '10011', '01110'
 
 
 def band(x, y):
@@ -135,19 +135,19 @@ print(f'   NOT a           = {nota}')
 print(f'   (a OR b) AND NOT a = {r1}')
 print(f'   LSHIFT-1 a      = {lsh}')
 print(f'   a XOR (LSHIFT-1 a) = {r2}')
-print(f'   期望 01001 / 11010　{"✅" if (r1, r2) == ("01001", "11010") else "❌"}')
-fails.append((r1, r2) == ('01001', '11010'))
+print(f'   期望 01100 / 10101　{"✅" if (r1, r2) == ("01100", "10101") else "❌"}')
+fails.append((r1, r2) == ('01100', '10101'))
 
 # ---------------- F4 ----------------
 print('\n' + '=' * 72)
-print('F4 · 连锁位操作：x = 01011 → RCIRC-2 → LSHIFT-1')
-x = '01011'
+print('F4 · 连锁位操作：x = 00111 → RCIRC-2 → LSHIFT-1')
+x = '00111'
 rc2 = x[-2:] + x[:-2]
 ls1 = rc2[1:] + '0'
 print(f'   RCIRC-2 01011 → {rc2}　（低 2 位 {x[-2:]} 绕到最左）')
 print(f'   LSHIFT-1 {rc2} → {ls1}　（最高位丢，低位补 0）')
-print(f'   十进制 = {int(ls1, 2)}　（期望 20）　{"✅" if int(ls1, 2) == 20 else "❌"}')
-fails.append(ls1 == '10100' and int(ls1, 2) == 20)
+print(f'   十进制 = {int(ls1, 2)}　（期望 18）　{"✅" if int(ls1, 2) == 18 else "❌"}')
+fails.append(ls1 == '10010' and int(ls1, 2) == 18)
 
 # ---------------- F5 ----------------
 print('\n' + '=' * 72)
@@ -180,6 +180,56 @@ print(f'   命中数对 = {hits}')
 print(f'   t = {t}　（共比较 {6 * 7 // 2} 对）')
 fails.append(t == 7)
 
+
+# ---------------- F7 ----------------
 print('\n' + '=' * 72)
-print('全部通过（6 / 6）' if all(fails) else f'有 {fails.count(False)} 题不符')
+print('F7 · OJ 1415 String Differences（按 OJ 页面题意逐步实现）')
+VOWELS = set('AEIOU')
+
+
+def step12(t):
+    """① 连续相同辅音去重（保留一个）② 删元音，首位元音保留。"""
+    out = []
+    for i, ch in enumerate(t):
+        if ch in VOWELS:
+            if i == 0:          # 首位元音保留
+                out.append(ch)
+            continue
+        if i > 0 and t[i - 1] == ch:   # 只看原串里相邻的相同辅音
+            continue
+        out.append(ch)
+    return ''.join(out)
+
+
+def solve(s1, s2):
+    a, b = step12(s1), step12(s2)
+    trace = [('①② 处理', a, b)]
+    i = 0
+    while i < len(a) and i < len(b):
+        if a[i] == b[i]:
+            a = a[:i] + a[i + 1:]
+            b = b[:i] + b[i + 1:]
+        else:
+            i += 1
+    trace.append(('③ 左对齐删后', a, b))
+    while a and b and a[-1] == b[-1]:
+        a, b = a[:-1], b[:-1]
+    trace.append(('④ 右对齐删后', a, b))
+    if len(a) != len(b):
+        return (a if len(a) < len(b) else b), trace
+    return (a if a < b else b), trace
+
+
+for s1, s2, want in (('MISSISSIPPI', 'MISSOURI', 'R'), ('CAT', 'DOG', 'CT')):
+    got, tr = solve(s1, s2)
+    print(f'\n   {s1} / {s2}')
+    for tag, x, y in tr:
+        print(f'      {tag:<10} {x or "(空)"}  vs  {y or "(空)"}')
+    print(f'      输出 = {got}　（官方 {want}）　{"✅" if got == want else "❌"}')
+    fails.append(got == want)
+
+print('\n   输出是字符串，不是整数；两串长度不保证相等，每串 1–100。')
+
+print('\n' + '=' * 72)
+print('全部通过（6 / 6 + F7 样例 2 / 2）' if all(fails) else f'有 {fails.count(False)} 题不符')
 sys.exit(0 if all(fails) else 1)

@@ -3061,7 +3061,7 @@ s = 4+1+4+1+3+0+1+0 = 14</code><p style="color:var(--muted); font-size:13px;">�
         <p style="font-size:13px; color:var(--muted);">
           💡 <b>用法提醒</b>：这张表是<b>速查</b>，不是<b>题库</b>。做完 A/B/C 三组日常练习后，如果某类题还做不对，就回到对应课的 PPT 把那张「规则页」重看一遍。<br>
           🎯 <b>12.13 之前请主攻 D 组</b> —— 它是按资格轮真实考卷结构出的（数字系统 / 递归 / 分支追踪 / 团队编程），<b>只做 D 组就够</b>，A/B/C 组可以先放一放。<br>
-          🎯 <b>12.13 考完接 E 组</b> —— 那是进阶第 2 轮专项（表达式 / 位运算 / 循环追踪 / 团队编程），考完一轮立刻开下一轮，不用等课本。<br>🎯 <b>E 组做完接 F 组</b> —— 同结构、题目不重复，专门用来验「是不是真会了」。
+          🎯 <b>12.13 考完接 E 组</b> —— 那是进阶第 2 轮专项（表达式 / 位运算 / 循环追踪 / 团队编程），考完一轮立刻开下一轮，不用等课本。<br>🎯 <b>E 组做完接 F 组</b> —— 同结构、题目不重复，专门用来验「是不是真的会了」。<br>
           🛡 <b>做题顺序建议</b>：<b>先扫技巧表</b> → 选套路 → 动笔 → 对答案 → <b>错了就记下是哪个套路没掌握</b>。
         </p>
       </div>
@@ -3761,7 +3761,7 @@ print(total)</code>
         <p style="font-size:14px; line-height:1.7;">
           <b>建议用时</b>：30 分钟以内（模拟考场：30 分钟做完 6 道笔试题）<br>
           <b>说明</b>：E 组的加练套，题型分布与第二轮一致 —— 表达式 ×2 + 位运算 ×2 + 循环追踪 ×2 + 编程 1 道（OJ 1415）。
-          <b>与 A–E 全部不重复</b>：表达式考「后缀 / 前缀还原成中缀」，位运算考「组合运算 + 连锁操作」，循环追踪考 WHILE 累加与三角嵌套。
+          <b>与 A–E 不重复</b>：表达式这两题考「后缀 / 前缀还原成中缀」（A–E 只做中缀转后缀 / 前缀和求值）；位运算用<b>全新位串</b>（<code>10011 / 01110 / 00111</code>，与 E 组不同），考组合运算与连锁操作；循环追踪换成 WHILE 累加与三角嵌套。
           <b>不给选项，直接写答案</b>；位运算<b>一律按 5 位写</b>（高位补 0）。
         </p>
 
@@ -3807,31 +3807,31 @@ print(total)</code>
             </details>
           </li>
           <li>
-            <p class="hw-q"><b>3.</b> <b>【位运算】</b>已知 <code>a = 10110</code>、<code>b = 01101</code>（都是 5 位）。<br>求：<code>(a OR b) AND NOT a</code>、<code>a XOR (LSHIFT-1 a)</code>。</p>
+            <p class="hw-q"><b>3.</b> <b>【位运算】</b>已知 <code>a = 10011</code>、<code>b = 01110</code>（都是 5 位）。<br>求：<code>(a OR b) AND NOT a</code>、<code>a XOR (LSHIFT-1 a)</code>。</p>
             <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
               <div class="hw-ans-body"><b>答案</b><br>
-                <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">(a OR b) AND NOT a = 01001
-a XOR (LSHIFT-1 a) = 11010</code>
+                <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">(a OR b) AND NOT a = 01100
+a XOR (LSHIFT-1 a) = 10101</code>
                 <b>第 1 个：从里往外算</b><br>
-                <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">a OR b        = 10110 OR 01101 = 11111
-NOT a         = 01001
-11111 AND 01001 = 01001   ← 只有第 1、4 位两个都是 1（从右数第 1、4 位）</code>
+                <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">a OR b          = 10011 OR 01110 = 11111
+NOT a           = 01100
+11111 AND 01100 = 01100   ← a 里是 0 的那两位（从右数第 2、3 位）被保留</code>
                 <b>第 2 个：先做移位，再异或</b><br>
-                <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">LSHIFT-1 a = 01100        ← 最高位的 1 丢掉，低位补 0
-a XOR 01100 = 10110 XOR 01100 = 11010</code>
+                <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">LSHIFT-1 a = 00110        ← 最高位的 1 丢掉，低位补 0
+a XOR 00110 = 10011 XOR 00110 = 10101</code>
                 <span style="color:var(--muted);">易错：① 括号决定顺序 —— 题目里的 <code>(a OR b)</code> 要先算，不能先算 AND；② XOR 是<b>不同才 1</b>：1⊕1=0、1⊕0=1、0⊕0=0；③ LSHIFT 丢的是<b>最高位</b>，不是最低位。</span>
               </div>
             </details>
           </li>
           <li>
-            <p class="hw-q"><b>4.</b> <b>【位运算】</b>已知 <code>x = 01011</code>（5 位）。依次执行 <code>RCIRC-2</code>、再 <code>LSHIFT-1</code>，写出每一步的结果和最终位串的十进制值。</p>
+            <p class="hw-q"><b>4.</b> <b>【位运算】</b>已知 <code>x = 00111</code>（5 位）。依次执行 <code>RCIRC-2</code>、再 <code>LSHIFT-1</code>，写出每一步的结果和最终位串的十进制值。</p>
             <details class="hw-ans"><summary>展开答案 · Show Answer</summary>
-              <div class="hw-ans-body"><b>答案：<code>RCIRC-2</code> → <code>11010</code>，再 <code>LSHIFT-1</code> → <code>10100</code>，十进制 = 20</b><br>
-              　<code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">01011 --RCIRC-2--> 11010 --LSHIFT-1--> 10100
+              <div class="hw-ans-body"><b>答案：<code>RCIRC-2</code> → <code>11001</code>，再 <code>LSHIFT-1</code> → <code>10010</code>，十进制 = 18</b><br>
+              　<code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">00111 --RCIRC-2--> 11001 --LSHIFT-1--> 10010
                         └ 低 2 位 "11" 绕到最左边        └ 最高位 1 丢掉，低位补 0</code>
-                <b>RCIRC-2 怎么绕</b>：把 <code>01011</code> 看成 <code>010 | 11</code>，右循环 2 位就是把尾巴 <code>11</code> 搬到头上 → <code>11 010</code> = <code>11010</code>（一位都不丢）<br>
-                <b>转十进制</b>：<code>10100</code> = 16 + 0 + 4 + 0 + 0 = <b>20</b><br>
-                <span style="color:var(--muted);">易错：① 循环移位<b>不补 0、不丢位</b>，普通移位<b>丢位补 0</b> —— 两个不能混；② 两步<b>有先后</b>：先 RCIRC-2 拿到 11010，再对它做 LSHIFT-1，不能把「2 位」和「1 位」合并成 1 位；③ 转十进制按 5 位权 16 / 8 / 4 / 2 / 1 从左往右加。</span>
+                <b>RCIRC-2 怎么绕</b>：把 <code>00111</code> 看成 <code>001 | 11</code>，右循环 2 位就是把尾巴 <code>11</code> 搬到头上 → <code>11 001</code> = <code>11001</code>（一位都不丢）<br>
+                <b>转十进制</b>：<code>10010</code> = 16 + 0 + 0 + 2 + 0 = <b>18</b><br>
+                <span style="color:var(--muted);">易错：① 循环移位<b>不补 0、不丢位</b>，普通移位<b>丢位补 0</b> —— 两个不能混；② 两步<b>有先后</b>：先 RCIRC-2 拿到 11001，再对它做 LSHIFT-1，不能把「2 位」和「1 位」合并成 1 位；③ 转十进制按 5 位权 16 / 8 / 4 / 2 / 1 从左往右加。</span>
               </div>
             </details>
           </li>
@@ -3888,11 +3888,22 @@ i=6: j=6    → 6+6=12 是 3 的倍数          → 1 个   t=7</code>
         <div style="padding:14px 16px; background:rgba(37,99,235,.05); border-left:4px solid var(--blue); border-radius:8px; margin:10px 0 14px;">
           <p style="font-size:14.5px; line-height:1.75; margin:0 0 10px;">
             <b>题目</b>：ACSL <b>String Differences</b>（2019-2020 第二轮编程题 · OJ 1415）<br>
-            <b>要求</b>：给定<b>两个等长字符串</b> s 和 t，统计<b>有多少个位置上的字符不同</b>，输出这个个数。
+            <b>输入</b>：一行，两个用空格分隔的<b>大写</b>字符串，每个长度 1～100，<b>不保证等长</b>。<br>
+            <b>输出</b>：一行，一个<b>字符串</b>（不是整数）。
+          </p>
+          <p style="font-size:14px; line-height:1.8; margin:0 0 10px;">
+            <b>按顺序做四步</b>：<br>
+            ① <b>双辅音去重</b>：同一个辅音连续出现两次（如 <code>TT</code>、<code>SS</code>），只保留一个，删掉后一个；题目保证不会出现三个连续相同辅音。<br>
+            ② <b>删元音</b>：删掉所有 <code>A / E / I / O / U</code>，<b>但位于字符串首位的元音要保留</b>。<br>
+            ③ <b>左对齐删除</b>：两串左对齐，逐位比较同一位置的字符，相同就<b>同时删掉这两个字符</b>，后面的字符前移，仍在同一位置继续比。<br>
+            ④ <b>右对齐删除</b>：对③的结果改为<b>右对齐</b>，从末尾逐位比较，相同就<b>同时删掉</b>。<br>
+            最后输出两串中<b>较短者</b>；长度相等时输出<b>字典序更小</b>的那个。
           </p>
           <p style="font-size:14px; line-height:1.7; margin:0 0 10px;">
-            <b>样例</b>：s = <code>CAT</code>，t = <code>DOG</code> → 输出 <code>3</code><br>
-            <span style="color:var(--muted);">过程：逐位比 C/D、A/O、T/G —— 三位都不一样 → 3。若某位相同（如 s = CAT、t = CAR），这一位就不计数。</span>
+            <b>样例</b>：输入 <code>MISSISSIPPI MISSOURI</code> → 输出 <code>R</code><br>
+            <span style="color:var(--muted);">过程：① <code>MISISIPI</code> / <code>MISOURI</code>　② <code>MSSP</code> / <code>MSR</code>
+            　③ 左对齐删掉相同的 M、S → <code>SP</code> / <code>R</code>　④ 末尾 P 与 R 不同，不变 → SP 长 2、R 长 1 → 输出 <code>R</code>。</span><br>
+            <span style="color:var(--muted);">再验一组：<code>CAT DOG</code> → <code>CT</code>（CT 与 DG 等长，取字典序更小的 CT；<b>不是 3</b>，输出是字符串）。</span>
           </p>
           <p style="margin:0;">
             <a href="https://oj.cubicbird.com/p/1415" target="_blank" rel="noopener"
@@ -3903,9 +3914,10 @@ i=6: j=6    → 6+6=12 是 3 的倍数          → 1 个   t=7</code>
         <p style="font-size:14px; line-height:1.8;">
           <b>做题要求</b>：<br>
           · <b>先自己写</b> —— 写不出再点上面的 OJ 链接看完整题面，看完一定要<b>关掉重写一遍</b><br>
-          · 语言选 <b>Python</b>，输入一行两个字符串、输出一个整数，用 OJ 的样例自测<br>
-          · 交之前确认样例输出是 <b><code>3</code></b>；长度相等是题目保证的，不用自己判断<br>
-          · 这题<b>不给参考代码</b> —— 考点就是「按下标逐位比较」，写不出来说明数组下标还没过关，回去做 L11 作业
+          · 语言选 <b>Python</b>：读入一行、按空格切成两个串，输出<b>一个字符串</b>（不要 <code>print</code> 个数）<br>
+          · 四步必须<b>按顺序</b>做：先去重、再删元音、再左对齐、最后右对齐 —— 顺序错结果就错<br>
+          · 别假设两串等长（样例里 MISSOURI 就比 MISSISSIPPI 短）；每串长度 1～100<br>
+          · 交之前确认 <code>MISSISSIPPI MISSOURI</code> 输出 <code>R</code>，这题<b>不给参考代码</b>
         </p>
 
         <hr style="border:none; border-top:1px dashed var(--line); margin:18px 0 8px;">
