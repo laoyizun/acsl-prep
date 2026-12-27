@@ -3815,7 +3815,7 @@ a XOR (LSHIFT-1 a) = 10101</code>
                 <b>第 1 个：从里往外算</b><br>
                 <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">a OR b          = 10011 OR 01110 = 11111
 NOT a           = 01100
-11111 AND 01100 = 01100   ← a 里是 0 的那两位（从右数第 2、3 位）被保留</code>
+11111 AND 01100 = 01100   ← a 里是 0 的那两位（从右数第 3、4 位）被保留</code>
                 <b>第 2 个：先做移位，再异或</b><br>
                 <code style="font-size:12.5px; display:block; white-space:pre; line-height:1.65;">LSHIFT-1 a = 00110        ← 最高位的 1 丢掉，低位补 0
 a XOR 00110 = 10011 XOR 00110 = 10101</code>
