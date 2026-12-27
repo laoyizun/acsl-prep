@@ -164,6 +164,22 @@ print(f'   满足 v(i) > v(j) 且 i < j 的数对 = {pairs}')
 print(f'   s = {s}（共比较 {8 * 7 // 2} 对）')
 fails.append(s == len(pairs) and s == 14)
 
+
+# ---------------------------------------------------------------- A4 官方口径复算
+title('A4 附 · 用官方口径复算 2020-2021 Q5（求 63）')
+f0 = [0, 1]
+while len(f0) < 16:
+    f0.append(f0[-1] + f0[-2])
+res = []
+for x in f0:
+    y = x // 2 if x % 2 == 0 else x
+    z = y // 3 if y % 3 == 0 else y
+    res.append(z % 10)
+print(f'   0、1 起的斐波那契前 16 项 = {f0}')
+print(f'   三段（÷2 → ÷3 → 取个位）后 = {res}')
+print(f'   求和 = {sum(res)}　（官方 63）　{"✅ 对上" if sum(res) == 63 else "❌ 对不上"}')
+fails.append(sum(res) == 63)
+
 print('\n' + '=' * 70)
-print('全部通过（7 / 7）' if all(fails) else f'有 {fails.count(False)} 题不符')
+print('全部通过（7 / 7 + 官方口径复算）' if all(fails) else f'有 {fails.count(False)} 题不符')
 sys.exit(0 if all(fails) else 1)

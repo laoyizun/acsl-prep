@@ -104,6 +104,27 @@ run('A8', 'queue',
      'POP(X)', 'PUSH("N")', 'POP(X)'],
     '队列剩余内容，从队首到队尾怎么写？', 'D E N', ask_direction='队首→队尾')
 
+
+# 9 手写 AQUARIUS 队列追踪（PPT 第 11 页官方追踪串）
+print('\n' + '-' * 72)
+print('B1 · 2021-2022 Q4 · AQUARIUS 队列（PPT 第 11 页官方追踪串）')
+cmds = ['PUSH("A")', 'PUSH("Q")', 'PUSH("U")', 'POP(X)', 'PUSH("A")', 'PUSH("R")',
+        'POP(X)', 'POP(X)', 'PUSH("I")', 'POP(X)', 'PUSH("U")', 'PUSH("S")']
+cur, states = '', []
+for c in cmds:
+    if c.startswith('PUSH'):
+        cur += c[6]
+    else:
+        cur = cur[1:]
+    states.append(cur)
+print('   追踪串：' + ' → '.join(states))
+official = ['A', 'AQ', 'AQU', 'QU', 'QUA', 'QUAR', 'UAR', 'AR', 'ARI', 'RI', 'RIU', 'RIUS']
+print(f'   官方追踪串：{" → ".join(official)}')
+print(f'   完全一致：{"✅" if states == official else "❌"}')
+print(f'   最后停在 {states[-1]}，队首 = {states[-1][0]}（官方答案 R）；命令 {len(cmds)} 条，'
+      f'PUSH 8 − POP 4 = {len(states[-1])} 个 ✅')
+fails.append(states == official and states[-1][0] == 'R')
+
 print('\n' + '=' * 72)
 print('全部追踪完成，自检全部通过' if all(fails) else '有自检不通过')
 sys.exit(0 if all(fails) else 1)

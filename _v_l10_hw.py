@@ -139,6 +139,27 @@ def main():
         for line in render(root):
             print('      ' + line)
 
+
+    # Part B · 15 字母练手（PPT「今天回去要做」第 2 条）
+    print('\n' + '=' * 72)
+    print('Part B · 15 字母练手（自编，无官方答案）')
+    for w in ('CHARACTERISTICS', 'PROCRASTINATION'):
+        root = build(w)
+        seq = []
+        inorder(root, seq)
+        lv = []
+        at_level(root, 3, lv)
+        sg = []
+        singles(root, sg)
+        print(f'\n{w}（{len(w)} 个字母）')
+        print(f'   节点总数 = {count(root)}　中序 = {"".join(seq)}　'
+              f'{"✅ 升序" if seq == sorted(seq) else "❌"}')
+        print(f'   depth = {depth(root)}　depth 3（第 4 层）= {" ".join(lv)}　'
+              f'单子节点 = {", ".join(sg)}（{len(sg)} 个）')
+        print('   缩进树：')
+        for line in render(root):
+            print('      ' + line)
+
     print('\n' + '=' * 72)
     root = build('DODGECARAVAN')
     p, chain = root, 0
