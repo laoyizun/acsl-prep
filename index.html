@@ -2267,7 +2267,7 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
       <div class="hw-body">
         <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
           <b>覆盖范围</b>：AND / OR / NOT 真值表 · 优先级 · 有序对计数（第三轮第 1 题）<br>
-          <b>限时</b>：30 分钟 ｜ <b>说明</b>：12 题全部手算，每题要么画真值表、要么写化简步骤；化简只到「秒算表查得到」的程度；德摩根在 L8 系统讲，这里先在 A1 用一次。布尔代数 6 年真题共 12 道，原卷未收进仓库，本页只有 3 道是原题，其余 9 道按同型自编
+          <b>限时</b>：30 分钟 ｜ <b>说明</b>：12 题全部手算，每题要么画真值表、要么写化简步骤；化简只到「秒算表查得到」的程度；德摩根在 L8 系统讲，这里先在 A1 用一次。布尔代数 6 年真题共 12 道，本页只放 3 道原题做重做，其余 9 道按同型自编
         </p>
         <h4 style="color:var(--purple-deep);">📘 Part A · 真题重做（3 题 · 与 L7 PPT 第 16–19 页课堂例题同题）</h4>
         <ol class="hw-quiz">
@@ -2553,11 +2553,11 @@ END</code><br>以下哪些输入会被打印？<br>3, 7, 15, 31, 63, 127, 255, 5
 
     <!-- ===== L9 · 数据结构 ① 栈 + 队列 作业 ===== -->
     <details class="hw-flip">
-      <summary>L9 · 数据结构 ① 栈 + 队列（8 道操作序列题）</summary>
+      <summary>L9 · 数据结构 ① 栈 + 队列（9 题 · A1–A8 操作序列 + B1 AQUARIUS 手写追踪）</summary>
       <div class="hw-body">
         <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
           <b>覆盖范围</b>：栈 LIFO / 队列 FIFO · PUSH 与 POP 的方向 · 剩余内容与「下一个」两种问法<br>
-          <b>限时</b>：30 分钟 ｜ <b>说明</b>：每题先把追踪表写全再答题，不许心算；A1–A8 按 6 年真题同型改写（真题原文见 L9.html 第 11 / 14 / 16 页），B1 是 PPT「今天回去要做」第 3 条要求的 AQUARIUS 手写追踪
+          <b>限时</b>：30 分钟 ｜ <b>说明</b>：每题先把追踪表写全再答题，不许心算；A1–A8 按 6 年真题同型改写 —— 命令原文见 L9.html 第 11 页（2021-22 AQUARIUS）、第 14 页（2024-25 FENCING），第 15 页（2019-20）与第 16 页（2020-21、2022-23）只给了官方追踪串、没有命令原文；B1 是 PPT「今天回去要做」第 3 条要求的 AQUARIUS 手写追踪
         </p>
         <h4 style="color:var(--purple-deep);">📘 Part A · 操作序列（8 题 · 每题 3 分钟）</h4>
         <ol class="hw-quiz">
@@ -2863,7 +2863,7 @@ POP(X)     POP(X)     PUSH("I")  POP(X)  PUSH("U")  PUSH("S")</code>
       └─ T
          └─ T</code>
               <p>中序自检：AACIINNOOPRRSTT（升序 ✅），节点 15 个 = 字母 15 个 ✅</p>
-              <p style="color:var(--muted); font-size:13px;">⚠️ 自编练手，无官方答案；I 2 次、N 2 次、O 2 次、R 2 次、T 2 次。</p>
+              <p style="color:var(--muted); font-size:13px;">⚠️ 自编练手，无官方答案；A 2 次、I 2 次、N 2 次、O 2 次、R 2 次、T 2 次，重复字母一律往左。</p>
             </div></details>
           </li>
         </ol>
@@ -2954,7 +2954,7 @@ if a(i,j) % 3 == 0 then a(i,j) = a(i,j) / 3
             </div></details>
           </li>
           <li>
-            <p class="hw-q">A5. 变式 · 不问输出，问意图（2023-2024 第 5 题同型）<br><code style="font-size:13px; line-height:1.7; display:block; white-space:pre;">val(0..9) = 5, 7, 3, 4, 6, 8, 1, 2, 4, 5
+            <p class="hw-q">A5. 变式 · 不问输出，问意图（按 2023-2024 第 5 题改写）<br><code style="font-size:13px; line-height:1.7; display:block; white-space:pre;">val(0..9) = 5, 7, 3, 4, 6, 8, 1, 2, 4, 5
 
 t = 1
 for x = 1 to 9
@@ -2966,7 +2966,7 @@ output t</code>输出什么？这段程序在找什么？</p>
 x=2: 3 与 7 → 重开  t=1      x=7: 2 与 1 → 累加  t=2
 x=3: 4 与 3 → 累加  t=2      x=8: 4 与 2 → 累加  t=3
 x=4: 6 与 4 → 累加  t=3      x=9: 5 与 4 → 累加  t=4
-x=5: 8 与 6 → 累加  t=4</code><p>「遇到下降就把 t 重置为 1」= 重新开始数一段；t 最后停在 4，正好是最长递增段 3、4、6、8 或 2、4、5 的长度。</p><p style="color:var(--muted); font-size:13px;">💡 这类题先照常追踪出数字，再想「这个数字代表什么」，最后对照描述性选项。</p>
+x=5: 8 与 6 → 累加  t=4</code><p>「遇到下降就把 t 重置为 1」= 重新开始数一段；t 最后停在 4，正好是最长递增段 3、4、6、8 或 2、4、5 的长度。</p><p style="color:var(--muted); font-size:13px;">💡 这类题先照常追踪出数字，再想「这个数字代表什么」，最后对照描述性选项。<br>🔁 <b>改了口径</b>：原卷 val 数组未收进本页，本题数组自编；答案 4 与官方 2023-2024 Q5 的 4 <b>数值相同只是巧合</b>，别把它当官方数组的结果（待核）。</p>
             </div></details>
           </li>
           <li>
@@ -2987,7 +2987,7 @@ x=5: 8 与 6 → 累加  t=4</code><p>「遇到下降就把 t 重置为 1」= �
             </div></details>
           </li>
           <li>
-            <p class="hw-q">A7. 变式 · 一维 + 嵌套循环计数（2022-2023 第 5 题同型）<br><code style="font-size:13px; line-height:1.7; display:block; white-space:pre;">v(1..8) = 5, 2, 8, 3, 9, 1, 7, 4
+            <p class="hw-q">A7. 变式 · 一维 + 嵌套循环计数（按 2022-2023 第 5 题改写）<br><code style="font-size:13px; line-height:1.7; display:block; white-space:pre;">v(1..8) = 5, 2, 8, 3, 9, 1, 7, 4
 
 s = 0
 for i = 1 to 8
@@ -3005,7 +3005,7 @@ i=5 (9): 9&gt;1 9&gt;7 9&gt;4                → 3
 i=6 (1): （后面没有比 1 小的）        → 0
 i=7 (7): 7&gt;4                        → 1
 i=8 (4): （没有 j）                   → 0
-s = 4+1+4+1+3+0+1+0 = 14</code><p style="color:var(--muted); font-size:13px;">💡 比较对数 = 8×7/2 = 28，先算出总对数，再数命中，两边能对上就不会漏。</p>
+s = 4+1+4+1+3+0+1+0 = 14</code><p style="color:var(--muted); font-size:13px;">💡 比较对数 = 8×7/2 = 28，先算出总对数，再数命中，两边能对上就不会漏。<br>🔁 <b>改了口径</b>：官方 2022-2023 Q5 的答案是 4，本题的数组与计数条件都是自编，答案 14，<b>与官方 4 不可比</b>（待核）。</p>
             </div></details>
           </li>
         </ol>
