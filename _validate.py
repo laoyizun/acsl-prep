@@ -42,11 +42,12 @@ for f in FILES:
         problems.append('存在 <details open>')
 
     # 4 页面特有
-    if f.startswith('L') and f != 'L1.html':
+    if f != 'index.html':
         n_sec = len(re.findall(r'<section class="slide', s))
         m = re.search(r'<span id="total">(\d+)</span>', s)
         if m and int(m.group(1)) != n_sec:
             problems.append(f'total={m.group(1)} 与实际 slide {n_sec} 不符')
+    if f.startswith('L') and f != 'L1.html':
         if '<div class="nav">' not in s:
             problems.append('缺 nav')
         if f in ('L7.html', 'L8.html', 'L9.html', 'L10.html', 'L11.html'):
